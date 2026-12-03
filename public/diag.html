@@ -78,6 +78,8 @@ button:disabled{opacity:.5;cursor:default}
 .msg.warn{background:#fdf1dc;color:#7a4f0e}
 .prs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px}
 .prs label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink)}
+.ab{margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:9px;background:var(--soft)}.ab>label{margin-top:0}.ab .prs{flex-direction:column;gap:4px}
+.msg.ab-a{background:#e5f4ea;color:#14592c}.msg.ab-b{background:#fdf1dc;color:#7a4f0e}
 .prs input{width:auto;margin:0}
 .modal{position:fixed;inset:0;background:rgba(11,18,32,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;z-index:50;overflow:auto}
 .mcard{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:1000px;padding:20px}
@@ -252,6 +254,10 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
           <div><label for="f_vend">Vendedora</label><input id="f_vend" placeholder="Evelyn / Cecilia"></div>
         </div>
         <label for="f_sig">Señal de tu vacante (opcional, interna)</label><input id="f_sig" placeholder="Ej. 1 de cada 10 que abre el anuncio aplica">
+        <div class="ab"><label>Filtro interno A/B (no sale en el documento)</label>
+          <div class="prs" id="abs"><label><input type="checkbox" value="rechaza"> Rechaza los 2 caminos del diagnóstico</label><label><input type="checkbox" value="agencia"> Tiene la vacante con otra agencia o la publica por su cuenta</label><label><input type="checkbox" value="sinfecha"> No da fecha de entrevista ni acceso a quien decide</label><label><input type="checkbox" value="previo"> Ya pagó un anticipo sin cierre</label><label><input type="checkbox" value="retro"> No dio retro en 48 h del primer envío</label></div>
+          <div class="msg" id="abRes"></div>
+        </div>
         <p class="note">Al cambiar un dato, el documento se recalcula.</p>
       </div>
     </div>
@@ -263,6 +269,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
         <span class="sp"></span>
         <button id="dlPng">Descargar PNG</button>
         <button id="dlPdf" class="pri">Descargar PDF</button>
+        <button id="abMail" title="Descarga el PDF y abre un correo interno a Lilia con copia a Sergio">Enviar a Lilia</button>
       </div>
       <div class="msg warn" id="vmsg" hidden><span id="vtxt"></span> <button id="vfix" hidden></button></div>
       <div class="msg" id="dmsg" hidden></div>
@@ -336,8 +343,8 @@ const EX={
   BW:{emp:'Business Wise Asesores',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'CDMX',sal:12000,per:'mensual',bas:'neto',bono:0,exp:1,hrs:40,esc:'trunca',sex:'indistinto',e1:23,e2:60,fee:12000,vend:'Evelyn',sig:'',skl:'',pr:[]}
 };
 const F=['emp','pue','n','fam','cd','sal','per','bas','bono','exp','hrs','esc','sex','e1','e2','fee','vend','sig','skl'];
-function setForm(o){if(o.cd)$('f_cd').value=o.cd;fillFam();for(const k of F){const el=$('f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]}if(o.sinsal)$('f_sal').value='';if(Array.isArray(o.pr))document.querySelectorAll('#prs input').forEach(x=>x.checked=o.pr.includes(x.value))}
-function getForm(){const o={};for(const k of F){const el=$('f_'+k);o[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value}o.pr=[...document.querySelectorAll('#prs input:checked')].map(x=>x.value);return o}
+function setForm(o){if(o.cd)$('f_cd').value=o.cd;fillFam();for(const k of F){const el=$('f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]}if(o.sinsal)$('f_sal').value='';if(Array.isArray(o.pr))document.querySelectorAll('#prs input').forEach(x=>x.checked=o.pr.includes(x.value));document.querySelectorAll('#abs input').forEach(x=>x.checked=Array.isArray(o.ab)&&o.ab.includes(x.value))}
+function getForm(){const o={};for(const k of F){const el=$('f_'+k);o[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value}o.pr=[...document.querySelectorAll('#prs input:checked')].map(x=>x.value);o.ab=[...document.querySelectorAll('#abs input:checked')].map(x=>x.value);return o}
 
 /* ---------- Estadística ---------- */
 function q(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
@@ -532,10 +539,15 @@ function render(){
   $('doc').innerHTML=s.empty?emptyDoc(f,s):onePager(f,s,VIEW==='paid');
   const v=vcheck(f,s);$('vmsg').hidden=!v.out.length;$('vtxt').textContent=v.out.join(' ');
   $('vfix').hidden=!v.fix;if(v.fix){$('vfix').textContent='Cambiar a '+PERW[v.fix];$('vfix').onclick=()=>{$('f_per').value=v.fix;render()}}
-  $('dlPng').disabled=$('dlPdf').disabled=v.block;
+  $('dlPng').disabled=$('dlPdf').disabled=$('abMail').disabled=v.block;
   $('cmpline').textContent=s.empty?'':'Se compara contra: '+famLabel(f.fam)+' · '+CITY[f.cd]+' · '+s.nAll+' vacantes'+(s.band?' ('+s.n+' con experiencia similar)':'');
-  reqBox(f,s);fit();
+  reqBox(f,s);abRender(f,s);fit();
 }
+const ABL={rechaza:'Rechaza los 2 caminos',agencia:'Otra agencia o la publica',sinfecha:'Sin fecha de entrevista ni acceso a quien decide',previo:'Anticipo previo sin cierre',retro:'Sin retro en 48 h',sueldo:'Sueldo abajo del mercado (automático)'};
+function abCalc(f,s){const sig=(f.ab||[]).slice();if(s&&!s.empty&&s.salState==='r')sig.push('sueldo');return {cls:sig.length>=2?'B':'A',sig}}
+function abRec(c){return c==='B'?'Anticipo 50% no reembolsable. Sin promesa de 5 días. Va después de las A en la fila de Lilia. Si acepta un camino del diagnóstico, pasa a A.':'Anticipo 30%. Promesa: 2 candidatos en 5 días hábiles. Prioridad en la fila de Lilia.'}
+function abRender(f,s){const r=abCalc(f,s);const el=$('abRes');el.className='msg '+(r.cls==='B'?'ab-b':'ab-a');
+  el.textContent='Vacante '+r.cls+(r.sig.length?' · señales: '+r.sig.map(x=>ABL[x]).join(', '):' · sin señales')+'. '+abRec(r.cls)}
 
 /* ---------- Híbrido: benchmark en vivo y pedidos ---------- */
 function reqId(f){return (f.fam==='otra'?'otra-'+slug(f.pue):f.fam)+'__'+f.cd}
@@ -582,7 +594,7 @@ function logEvent(kind,data){
 }
 function snapshot(){
   const f=CUR||getForm(),s=CURS||{};
-  return {emp:(f.emp||'').slice(0,90),pue:(f.pue||'').slice(0,80),fam:f.fam,cd:f.cd,vista:VIEW==='paid'?'pagado':'cotizacion',oferta:offerTxt(f),neto:s.you?Math.round(s.you):null,sueldo:SALW[s.salState]||'',freno:s.main?s.main.kp:'',ajustes:(s.flags||[]).slice(0,2).map(x=>x.t),caminoB:s.nos?(s.sLo+'-'+s.sHi+' neto'):(s.bLoC?s.bLoC+'-'+s.bHiC+' '+PERW[f.per]+' '+f.bas:''),n:s.n||0,fee:f.fee||null,vend:(f.vend||'').slice(0,40),esc:f.esc,sex:f.sex,exp:f.exp,skl:f.skl||''};
+  return {emp:(f.emp||'').slice(0,90),pue:(f.pue||'').slice(0,80),fam:f.fam,cd:f.cd,vista:VIEW==='paid'?'pagado':'cotizacion',oferta:offerTxt(f),neto:s.you?Math.round(s.you):null,sueldo:SALW[s.salState]||'',freno:s.main?s.main.kp:'',ajustes:(s.flags||[]).slice(0,2).map(x=>x.t),caminoB:s.nos?(s.sLo+'-'+s.sHi+' neto'):(s.bLoC?s.bLoC+'-'+s.bHiC+' '+PERW[f.per]+' '+f.bas:''),n:s.n||0,fee:f.fee||null,vend:(f.vend||'').slice(0,40),esc:f.esc,sex:f.sex,exp:f.exp,skl:f.skl||'',ab:abCalc(f,s).cls,abs:abCalc(f,s).sig.join(',')};
 }
 function stat(){
   let tot=0;for(const k of famKeys())for(const cd of ['MTY','CDMX']){const d=famData(k,cd);if(d)tot+=d.postings.length}
@@ -653,7 +665,7 @@ async function fromText(raw){
   const seg=segments(raw);if(Object.keys(seg).length<4){pmsg('No reconozco este documento como respuesta del formulario HH. Revisa que sea el PDF correcto.');return}
   const h=heur(seg,raw);pmsg('Datos leídos. Afinando con Claude…');
   const o=await smart(seg,h);
-  const cur=getForm();if(o.bas===null)o.bas='';setForm({...cur,...o,fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
+  const cur=getForm();if(o.bas===null)o.bas='';setForm({...cur,...o,ab:[],fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
   if(o.bas==='')$('f_bas').value='';
   render();logEvent('analisis',snapshot());
   pmsg(CURS&&CURS.empty?'Leído. No hay benchmark suficiente de este puesto: elige una familia cercana o pide el benchmark.':'Listo. Revisa los datos antes de enviar.');
@@ -670,6 +682,7 @@ $('exBW').onclick=()=>{setForm(EX.BW);pmsg('Ejemplo cargado: Business Wise, auxi
 for(const k of F){const el=$('f_'+k);el.addEventListener('input',render);el.addEventListener('change',render)}
 $('f_cd').addEventListener('change',()=>{fillFam();render()});
 document.querySelectorAll('#prs input').forEach(x=>x.addEventListener('change',render));
+document.querySelectorAll('#abs input').forEach(x=>x.addEventListener('change',render));
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
 
 /* ---------- Exportar ---------- */
@@ -691,6 +704,15 @@ async function save(kind){
   }catch(e){dmsg(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo generar el archivo. Intenta de nuevo.')}
 }
 $('dlPdf').onclick=()=>save('pdf');$('dlPng').onclick=()=>save('png');
+function mailLilia(){
+  const f=CUR||getForm(),s=CURS||{},r=abCalc(f,s),sn=snapshot();
+  const su='COTIZACIÓN HH | '+r.cls+' | '+(f.emp||'').slice(0,60)+' | '+(f.pue||'').slice(0,60);
+  const bd=['Uso interno. No reenviar al cliente.','','Empresa: '+(f.emp||''),'Puesto: '+(f.pue||'')+' · '+CITY[f.cd],'Oferta: '+sn.oferta,'Sueldo contra mercado: '+(sn.sueldo||'Sin dato'),'Freno principal: '+(sn.freno||'Ninguno'),'Camino A: '+((sn.ajustes||[]).join('; ')||'Sin ajustes'),'Camino B: '+(sn.caminoB||'Sin dato'),'Vacantes de mercado: '+sn.n,'',
+    'Clase: '+r.cls,'Señales: '+(r.sig.map(x=>ABL[x]).join(', ')||'Ninguna'),'Recomendación: '+abRec(r.cls),'','Vendedora: '+(f.vend||who()||''),'Documento: ONE PAGER '+(VIEW==='paid'?'(cliente que ya pagó)':'(cotización sin anticipo)'),'','Adjunta el PDF que se acaba de descargar.'].join('\n');
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=rlaboral@topmarket.com.mx&cc=sergio.t@topmarket.com.mx&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd),'_blank','noopener');
+  logEvent('cotizacion',sn);
+}
+$('abMail').onclick=()=>{mailLilia();save('pdf')};
 
 /* ---------- Arranque ---------- */
 (async()=>{for(const u of (window.BENCH_URLS||['bench.json'])){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}throw new Error('sin data')})().then(b=>{BENCH=b;
@@ -719,6 +741,8 @@ function regRender(j){
   <div class="rk">${card('Accesos',k.accesos)}${card('PDF analizados',k.analisis)}${card('Documentos descargados',k.descargas)}${card('Clientes analizados',k.clientes)}${card('Anticipos pagados',k.anticipos)}${card('Conversión',k.conversion)}</div>
   <h4>Por vendedora</h4>${rtbl([['nombre','Vendedora'],['accesos','Accesos'],['analisis','Analizados'],['descargas','Descargas'],['anticipos','Anticipos']],j.por_vendedora)}
   <h4>Análisis y resultado</h4>${rtbl([['fecha','Fecha'],['vendedora','Vendedora'],['empresa','Empresa'],['puesto','Puesto'],['sueldo','Sueldo'],['freno','Freno principal'],['vista','Documento'],['estado','Resultado'],['camino','Camino'],['nota','Nota']],j.analisis)}
+  <h4>A contra B</h4>${rtbl([['clase','Clase'],['analizadas','Analizadas'],['anticipos','Anticipos'],['cierres','Cierres'],['cierre','% cierre']],j.ab)}
+  <h4>Envíos de candidatos por semana</h4>${rtbl([['semana','Semana'],['total','Total'],['lilia','Lilia'],['ale','Ale'],['meta','Meta'],['estado','Estado']],j.envios)}
   <h4>Uso por día</h4>${rtbl([['fecha','Fecha'],['accesos','Accesos'],['analisis','Analizados'],['descargas','Descargas']],j.por_dia)}
   <h4>Últimos accesos</h4>${rtbl([['fecha','Fecha'],['nombre','Quién']],j.accesos)}
   ${(j.notas||[]).length?'<h4>Notas</h4><ul>'+j.notas.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':''}`;
