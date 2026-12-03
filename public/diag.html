@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diagnóstico de Vacante</title>
+<style>
+body.locked>*:not(#gate):not(script):not(style):not(link){display:none!important}
+#gate{display:none}body.locked #gate{display:grid;place-items:center;min-height:100vh;padding:16px}
+#gate form{width:100%;max-width:340px;border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg)}
+#gate .wm{font-weight:700;font-size:18px;color:var(--brand);margin-bottom:4px}#gate .wm i{font-style:normal;color:var(--green)}
+#gate p{margin:0 0 16px;color:var(--mut);font-size:13px}
+#gate label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+#gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+#gate button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--brand);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#gate .err{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="gate"><form id="gf" autocomplete="off"><div class="wm">TopMarket <i>RH</i></div><p>Diagnóstico de Vacante · uso interno de ventas</p>
+<label for="gp">Contraseña</label><input id="gp" type="password" autofocus><button type="submit">Entrar</button><div class="err" id="ge"></div></form></div>
+<script>
+window.BENCH_URLS=["https://raw.githubusercontent.com/futureproof92-artist/diagn-stico-de-vacante/main/public/bench.json", "/bench.json"];
+(function(){var H='12685a0af11e8b2a3a241bf1f0e610d6e809f82509915b417964c37f124b4f71',K='tm_diag_ok';document.body.classList.add('locked');
+try{if(localStorage.getItem(K)===H)document.body.classList.remove('locked')}catch(e){}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+document.getElementById('gf').addEventListener('submit',async function(ev){ev.preventDefault();var v=document.getElementById('gp').value;
+if(await sha(v)===H){try{localStorage.setItem(K,H)}catch(e){}document.body.classList.remove('locked');window.dispatchEvent(new Event('resize'))}else{document.getElementById('ge').textContent='Contraseña incorrecta.'}});})();
+</script>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: herramienta interna de ventas que produce un documento para el cliente
+   IDEA un estado de cuenta de mercado: el cliente ve dónde cae su vacante contra vacantes reales
+   PICTURE la hoja carta del diagnóstico, viva, que cambia al editar los campos
+   COLOUR herramienta: blanco y tinta; documento: papel blanco, tinta navy, verde TopMarket solo para acción y "en mercado"
+   TYPE Geist para todo, cifras tabulares
+   LAYOUT laptop: controles a la izquierda (360px), hoja a la derecha; teléfono: controles arriba, hoja escalada abajo */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0b1b33;--mut:#5b6577;--line:#e6e8ec;--soft:#f6f7f9;--brand:#122f61;--blue:#1e4f95;--green:#1f8f45;--amber:#b7791f;--red:#c4372c;--field:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1220;--ink:#e8ecf3;--mut:#9aa4b5;--line:#232c3d;--soft:#131b2c;--field:#0f1727}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1220;--ink:#e8ecf3;--mut:#9aa4b5;--line:#232c3d;--soft:#131b2c;--field:#0f1727}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{padding-block:20px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.top h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0}
+.top h1 span{color:var(--mut);font-weight:500}
+.top .st{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:1080px){.grid{grid-template-columns:360px minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.panel+.panel{margin-top:14px}
+.panel h2{font-size:14px;font-weight:600;margin:0 0 10px}
+.drop{border:1px dashed var(--line);border-radius:8px;padding:18px;text-align:center;cursor:pointer;background:var(--soft)}
+.drop:hover,.drop.on{border-color:var(--blue)}
+.drop b{display:block;font-weight:600}
+.drop small{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+textarea{min-height:90px;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-size:14px;font-weight:500;border-radius:7px;padding:9px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.msg{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:7px;background:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs .sp{flex:1}
+.stage{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px;overflow:hidden}
+.scaler{transform-origin:top left}
+details summary{cursor:pointer;font-size:13px;color:var(--mut)}
+
+/* ---------- Documento (siempre papel blanco; colores fijos para exportar) ---------- */
+.doc{width:816px;height:1056px;background:#fff;color:#0b1b33;font-family:Geist,Arial,sans-serif;position:relative;padding:44px 48px 0;box-shadow:0 1px 2px rgba(11,27,51,.08),0 8px 24px rgba(11,27,51,.06);font-variant-numeric:tabular-nums;overflow:hidden}
+.doc *{box-sizing:border-box}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #e6e8ec}
+.wm{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#122f61}
+.wm i{font-style:normal;color:#1f8f45}
+.d-meta{font-size:12px;color:#5b6577;text-align:right;line-height:1.35}
+.d-title{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.d-title h3{font-size:28px;line-height:1.05;letter-spacing:-.025em;font-weight:600;margin:0}
+.d-title p{margin:6px 0 0;font-size:13px;color:#5b6577}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.c-g{color:#1f8f45;border-color:#bfe3cb;background:#f1faf4}
+.c-a{color:#9a6512;border-color:#efd9a9;background:#fdf7ea}
+.c-r{color:#b3352b;border-color:#f0c4bf;background:#fdf2f1}
+.verdict{margin-top:14px;font-size:20px;line-height:1.2;letter-spacing:-.015em;font-weight:600;color:#0b1b33}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;border:1px solid #e6e8ec;border-radius:8px}
+.kpi{padding:10px 12px;border-left:1px solid #e6e8ec}
+.kpi:first-child{border-left:0}
+.kpi span{display:block;font-size:12px;color:#5b6577}
+.kpi b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.kpi b.you{color:#1e4f95}
+.sec{margin-top:15px}
+.sec h4{font-size:13px;font-weight:600;margin:0 0 8px;color:#0b1b33}
+.sec h4 span{font-weight:400;color:#5b6577}
+.strip{position:relative;height:74px}
+.strip .axis{position:absolute;left:0;right:0;top:38px;height:1px;background:#d9dde3}
+.strip .b1{position:absolute;top:30px;height:16px;background:#e3e7ee;border-radius:3px}
+.strip .b2{position:absolute;top:30px;height:16px;background:#a9b4c6;border-radius:3px}
+.strip .med{position:absolute;top:26px;width:2px;height:24px;background:#0b1b33}
+.strip .medl{position:absolute;top:52px;font-size:11px;color:#0b1b33;transform:translateX(-50%);white-space:nowrap;font-weight:600}
+.strip .you{position:absolute;top:8px;width:2px;height:42px;background:#1e4f95}
+.strip .youd{position:absolute;top:32px;width:12px;height:12px;border-radius:50%;background:#1e4f95;border:2px solid #fff;transform:translateX(-5px)}
+.strip .youl{position:absolute;top:-6px;font-size:12px;font-weight:600;color:#1e4f95;transform:translateX(-50%);white-space:nowrap}
+.strip .tk{position:absolute;top:62px;font-size:11px;color:#5b6577;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:11px;color:#5b6577;margin-top:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dots{position:relative;height:122px;border-left:1px solid #e6e8ec}
+.dots .rl{position:absolute;left:-58px;width:52px;text-align:right;font-size:11px;color:#5b6577;transform:translateY(-50%)}
+.dots .rg{position:absolute;left:0;right:0;height:1px;background:#f0f2f5}
+.dots .dt{position:absolute;width:8px;height:8px;border-radius:50%;background:#9aa6b8;opacity:.85;transform:translate(-4px,-4px)}
+.dots .yo{position:absolute;width:16px;height:16px;border-radius:50%;border:3px solid #1e4f95;background:#fff;transform:translate(-8px,-8px)}
+.dots .yl{position:absolute;font-size:11px;font-weight:600;color:#1e4f95;white-space:nowrap}
+.dots .xt{position:absolute;bottom:-18px;font-size:11px;color:#5b6577;transform:translateX(-50%);white-space:nowrap}
+.dwrap{padding-left:58px;padding-bottom:18px}
+.req{display:grid;grid-template-columns:132px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
+.req .bar{height:10px;background:#f0f2f5;border-radius:3px;position:relative}
+.req .bar i{position:absolute;left:0;top:0;bottom:0;background:#a9b4c6;border-radius:3px}
+.req .bar i.hot{background:#c98a12}
+.req em{font-style:normal;text-align:right;font-weight:600}
+.req small{display:block;color:#5b6577;font-size:11px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{border:1px solid #e6e8ec;border-radius:8px;padding:12px 14px}
+.path h5{margin:0 0 6px;font-size:14px;font-weight:600}
+.path h5 span{color:#5b6577;font-weight:500}
+.path ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.45}
+.path li{margin:2px 0}
+.path .big{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:2px 0}
+.band{position:absolute;left:0;right:0;bottom:40px;background:#122f61;color:#fff;padding:13px 48px;display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:center}
+.band b{display:block;font-size:17px;letter-spacing:-.015em;font-weight:600;line-height:1.2}
+.band p{margin:3px 0 0;font-size:12px;color:#c9d4e6}
+.band .q{font-size:12.5px;color:#c9d4e6;text-align:right;line-height:1.5}
+.band .q strong{color:#fff;font-size:15px}
+.foot{position:absolute;left:48px;right:48px;bottom:9px;font-size:10px;color:#7a8394;line-height:1.3}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-weight:600;color:#5b6577;font-size:11.5px;border-bottom:1px solid #e6e8ec;padding:6px 6px 6px 0}
+.tbl td{border-bottom:1px solid #f0f2f5;padding:7px 6px 7px 0;vertical-align:top}
+.tbl td.ok{color:#1f8f45;font-weight:600}
+.tbl td.wa{color:#9a6512;font-weight:600}
+.tbl td.no{color:#b3352b;font-weight:600}
+.lock{border:1px solid #d7dde7;border-radius:10px;padding:14px 16px;background:#fafbfc}
+.lock-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lock-h b{font-size:15px}
+.lpill{font-size:11.5px;font-weight:600;color:#122f61;background:#e8eef8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lrow{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #eef0f3;font-size:12.5px}
+.lrow:first-of-type{border-top:0}
+.lrow img{display:block;height:26px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.mini div{border:1px solid #e6e8ec;border-radius:8px;padding:9px 11px}
+.mini span{display:block;font-size:11px;color:#5b6577}
+.mini b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>Diagnóstico de vacante <span>· TopMarket HH</span></h1>
+    <div class="st" id="st">Cargando data de mercado…</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <h2>1. Sube el PDF del Typeform</h2>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Subir PDF del Typeform">
+          <b>Arrastra el PDF aquí o toca para elegir</b>
+          <small>Respuesta del formulario HH. También puedes pegar el texto abajo.</small>
+        </div>
+        <input type="file" id="file" accept="application/pdf" hidden>
+        <details style="margin-top:10px"><summary>Pegar texto del correo de Typeform</summary>
+          <textarea id="paste" placeholder="Pega aquí el texto de la respuesta"></textarea>
+          <div class="btns"><button id="useText">Leer texto</button></div>
+        </details>
+        <div class="msg" id="pmsg" hidden></div>
+        <div class="btns"><button id="exEPSI">Ejemplo: EPSI</button><button id="exBW">Ejemplo: Business Wise</button></div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Revisa los datos</h2>
+        <label for="f_emp">Empresa</label><input id="f_emp">
+        <div class="row">
+          <div><label for="f_pue">Puesto</label><input id="f_pue"></div>
+          <div><label for="f_n">Vacantes</label><input id="f_n" type="number" min="1"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_fam">Familia de puesto</label><select id="f_fam"></select></div>
+          <div><label for="f_cd">Ciudad</label><select id="f_cd"><option value="MTY">Monterrey</option><option value="CDMX">CDMX</option></select></div>
+        </div>
+        <div class="msg" id="reqbox" hidden><span id="reqtxt"></span><div class="btns" id="reqbtns" hidden><button id="reqgo">Pedir benchmark de este puesto</button></div></div>
+        <div class="row">
+          <div><label for="f_sal">Sueldo</label><input id="f_sal" type="number" step="0.01" min="0"></div>
+          <div><label for="f_per">Periodo</label><select id="f_per"><option value="mensual">Mensual</option><option value="quincenal">Quincenal</option><option value="semanal">Semanal</option><option value="diario">Diario</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="f_bas">El sueldo es</label><select id="f_bas"><option value="bruto">Bruto</option><option value="neto">Neto (libre)</option></select></div>
+          <div><label for="f_bono">Bono mensual (bruto)</label><input id="f_bono" type="number" min="0"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_exp">Años de experiencia</label><input id="f_exp" type="number" min="0" step="0.5"></div>
+          <div><label for="f_hrs">Horas por semana</label><input id="f_hrs" type="number" min="0"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_esc">Escolaridad mínima</label><select id="f_esc"><option value="prepa">Prepa / técnico</option><option value="pasante">Pasante o estudiante</option><option value="trunca">Carrera trunca</option><option value="terminada">Carrera terminada</option><option value="titulado">Titulado con cédula</option></select></div>
+          <div><label for="f_sex">Sexo</label><select id="f_sex"><option value="indistinto">Indistinto</option><option value="mujer">Solo mujer</option><option value="hombre">Solo hombre</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="f_e1">Edad mínima</label><input id="f_e1" type="number" min="16"></div>
+          <div><label for="f_e2">Edad máxima</label><input id="f_e2" type="number" min="16"></div>
+        </div>
+        <div class="row">
+          <div><label for="f_fee">Honorario HH (sin IVA)</label><input id="f_fee" type="number" min="0"></div>
+          <div><label for="f_vend">Vendedora</label><input id="f_vend" placeholder="Evelyn / Cecilia"></div>
+        </div>
+        <label for="f_sig">Señal de tu vacante (opcional, interna)</label><input id="f_sig" placeholder="Ej. 1 de cada 10 que abre el anuncio aplica">
+        <p class="note">Al cambiar un dato, el documento se recalcula.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="false" data-v="paid">ONE PAGER (cliente que ya pagó)</button>
+        <button role="tab" aria-selected="true" data-v="quote">ONE PAGER (cotización sin anticipo)</button>
+        <button role="tab" aria-selected="false" data-v="full">Diagnóstico completo</button>
+        <span class="sp"></span>
+        <button id="dlPng">Descargar PNG</button>
+        <button id="dlPdf" class="pri">Descargar PDF</button>
+      </div>
+      <div class="msg" id="dmsg" hidden></div>
+      <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="doc" id="doc"></div></div></div>
+      <p class="note">Montos en pesos netos mensuales (lo que el candidato recibe libre). Brutos convertidos con tablas de ISR e IMSS aproximadas.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const fmtk=n=>'$'+(Math.round(n/100)/10).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:1})+'k';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const today=new Date();const fecha=today.getDate()+' '+MES[today.getMonth()]+' '+today.getFullYear();
+
+/* ---------- ISR mensual (tabla 2025, aprox.) e IMSS obrero ~2.5% ---------- */
+const ISR=[[0.01,0,.0192],[746.05,14.32,.064],[6332.06,371.83,.1088],[11128.02,893.63,.16],[12935.83,1182.88,.1792],[15487.72,1640.18,.2136],[31236.5,5004.12,.2352],[49233.01,9236.89,.30],[93993.91,22665.17,.32],[125325.21,32691.18,.34],[375975.62,117912.32,.35]];
+function isr(g){let r=ISR[0];for(const t of ISR)if(g>=t[0])r=t;return r[1]+(g-r[0])*r[2]}
+function netOf(g){return g-isr(g)-0.025*g}
+function toMonthly(v,per){return per==='quincenal'?v*2:per==='semanal'?v*4.33:per==='diario'?v*30.4:v}
+
+/* ---------- Catálogo de familias (vacantes HH 2026) ---------- */
+const FAM={
+  aux_contable:{l:'Auxiliar contable',r:/auxiliar (de )?conta|aux\.? ?conta|cuentas por (pagar|cobrar)|facturacion y cobranza/},
+  contador:{l:'Contador',r:/contador|contadora|jefe de contabilidad|contabilidad general|analista contable/},
+  jefe_almacen:{l:'Jefe de almacén',r:/(jefe|encargado|supervisor|coordinador) de almac/},
+  almacenista:{l:'Almacenista',r:/almac|montacarg|inventario/},
+  supervisor_produccion:{l:'Supervisor de producción',r:/supervisor de (produccion|linea|planta|turno)|jefe de (produccion|turno)/},
+  tecnico_refrigeracion:{l:'Técnico en refrigeración',r:/refrigera|aire acondicionado|hvac|climas?\b/},
+  tecnico_seguridad:{l:'Técnico de seguridad e higiene',r:/seguridad e higiene|seguridad industrial|seguridad y salud|\behs\b|\bhse\b|\bsst\b|higiene/},
+  electricista:{l:'Electricista',r:/electricista/},
+  tecnico_mantenimiento:{l:'Técnico de mantenimiento',r:/mantenimiento|electromec|mecanico|tecnico/},
+  chofer:{l:'Chofer',r:/chofer|operador de (camion|tracto|quinta|unidad|reparto|torton|rabon)|repartidor|conductor/},
+  compras:{l:'Compras',r:/compras|comprador|abastecimiento/},
+  vendedor:{l:'Ejecutivo de ventas',r:/vendedor|ventas|comercial|ejecutivo de cuenta|asesor de venta/},
+  recepcionista:{l:'Recepcionista',r:/recepcion/},
+  rh_generalista:{l:'Generalista de RH',r:/recursos humanos|\brh\b|rrhh|reclut|generalista|nominas?\b|capital humano/},
+  aux_administrativo:{l:'Auxiliar administrativo',r:/administrativ|asistente|auxiliar/}
+};
+const MIN_N=6, OK_N=10;
+
+/* ---------- Estado ---------- */
+let BENCH=null, VIEW='quote', CUR=null, CURS=null, OVR={}, REQ={}, DB=null, UID=null, LIVE=false;
+const CITY={MTY:'Monterrey',CDMX:'CDMX'};
+function famLabel(k){return FAM[k]?FAM[k].l:(Object.values(OVR).find(d=>d.fam===k)||{}).label||(BENCH&&BENCH.families[k]&&BENCH.families[k].label)||'Otro puesto'}
+function famData(k,cd){const o=OVR[k+'__'+cd];if(o&&Array.isArray(o.postings))return {postings:o.postings,period:o.period||BENCH.period};const b=BENCH&&BENCH.families[k]&&BENCH.families[k].cities[cd];return b?{postings:b.postings,period:b.period||BENCH.period}:null}
+function famKeys(){const s=new Set(Object.keys(FAM));for(const d of Object.values(OVR))if(d.fam)s.add(d.fam);if(BENCH)for(const k in BENCH.families)s.add(k);return [...s]}
+function slug(t){return norm(t||'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'puesto'}
+function classify(pue,act){
+  const a=norm(pue||''),b=norm((pue||'')+' '+(act||''));
+  for(const d of Object.values(OVR)){if(d.fam&&!FAM[d.fam]&&d.label&&a.includes(norm(d.label)))return d.fam}
+  for(const t of [a,b])for(const [k,v] of Object.entries(FAM))if(v.r.test(t))return k;
+  return 'otra';
+}
+function fillFam(){
+  const sel=$('f_fam'),cur=sel.value,cd=$('f_cd').value;
+  const opt=famKeys().map(k=>{const d=famData(k,cd),n=d?d.postings.length:0;return [k,famLabel(k)+(n>=MIN_N?'':' · sin data en '+CITY[cd]),n>=MIN_N]});
+  opt.sort((x,y)=>(y[2]-x[2])||x[1].localeCompare(y[1],'es'));
+  sel.innerHTML=opt.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('')+'<option value="otra">Otro puesto · pedir benchmark</option>';
+  if(cur)sel.value=cur;
+}
+const EX={
+  EPSI:{emp:'Especialistas en Productos de Seguridad Industrial, S.A. de C.V.',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'MTY',sal:616.11,per:'diario',bas:'bruto',bono:1000,exp:1,hrs:51,esc:'terminada',sex:'indistinto',e1:25,e2:45,fee:18483,vend:'Evelyn',sig:''},
+  BW:{emp:'Business Wise Asesores',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'CDMX',sal:12000,per:'mensual',bas:'neto',bono:0,exp:1,hrs:40,esc:'trunca',sex:'indistinto',e1:23,e2:60,fee:12000,vend:'Evelyn',sig:''}
+};
+const F=['emp','pue','n','fam','cd','sal','per','bas','bono','exp','hrs','esc','sex','e1','e2','fee','vend','sig'];
+function setForm(o){if(o.cd)$('f_cd').value=o.cd;fillFam();for(const k of F){const el=$('f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]}}
+function getForm(){const o={};for(const k of F){const el=$('f_'+k);o[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value}return o}
+
+/* ---------- Estadística ---------- */
+function q(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+function pct(a,v){if(!a.length)return NaN;return Math.round(100*a.filter(x=>x<=v).length/a.length)}
+const ESC_RANK={prepa:0,pasante:1,trunca:2,terminada:3,titulado:4};
+function analyze(f){
+  const D=f.fam==='otra'?null:famData(f.fam,f.cd);
+  if(!D||D.postings.length<MIN_N)return {empty:true,famLabel:f.fam==='otra'?(f.pue||'este puesto'):famLabel(f.fam),n:D?D.postings.length:0};
+  const P=D.postings;const nets=P.map(p=>p.neto);
+  const grossM=f.bas==='bruto'?toMonthly(f.sal||0,f.per):null;
+  let you=f.bas==='bruto'?netOf(grossM):toMonthly(f.sal||0,f.per);
+  if(f.bono){const g=(grossM||you*1.2);you+= f.bono*(1-(isr(g+f.bono)-isr(g))/f.bono-0.025)}
+  const s={P,period:D.period,n:P.length,p10:q(nets,.1),p25:q(nets,.25),p50:q(nets,.5),p75:q(nets,.75),p90:q(nets,.9),you,pc:pct(nets,you)};
+  const withY=P.filter(p=>p.yrs!=null);
+  s.medYrs=withY.length?q(withY.map(p=>p.yrs),.5):null;
+  const near=withY.filter(p=>Math.abs(p.neto-you)<=Math.max(1500,you*.12));
+  s.yrsAtYou=near.length>=3?q(near.map(p=>p.yrs),.5):s.medYrs;
+  const same=P.filter(p=>p.yrs!=null&&p.yrs>=(f.exp||0));
+  const base=same.length>=5?same:P;
+  s.recLo=q(base.map(p=>p.neto),.5);s.recHi=q(base.map(p=>p.neto),.75);
+  s.rec=Math.ceil(q(base.map(p=>p.neto),.7)/250)*250;
+  const withE=P.filter(p=>p.edu);const withS=P;const withH=P.filter(p=>p.hrs);
+  s.eduHigh=withE.length?Math.round(100*withE.filter(p=>ESC_RANK[p.edu]>=3).length/withE.length):null;
+  s.eduPasante=withE.length?Math.round(100*withE.filter(p=>ESC_RANK[p.edu]<=1).length/withE.length):null;
+  s.sexReq=Math.round(100*withS.filter(p=>p.sex&&p.sex!=='indistinto').length/withS.length);
+  s.medHrs=withH.length?q(withH.map(p=>p.hrs),.5):null;
+  s.hrsHigh=withH.length?Math.round(100*withH.filter(p=>p.hrs>=(f.hrs||99)).length/withH.length):null;
+  s.exp2=withY.length?Math.round(100*withY.filter(p=>p.yrs>=Math.max(2,f.exp||0)).length/withY.length):null;
+  /* banderas de perfil */
+  const flags=[];
+  if(f.sex!=='indistinto')flags.push({k:'sex',t:'Sexo indistinto',why:s.sexReq===0?'ninguna de las '+s.n+' vacantes publicadas filtra por sexo':(100-s.sexReq)+'% de las vacantes publicadas no filtra por sexo'});
+  if(ESC_RANK[f.esc]>=3&&s.eduHigh!=null&&s.eduHigh<50)flags.push({k:'esc',t:'Aceptar pasante o trunca',why:'solo '+s.eduHigh+'% de las vacantes pide carrera terminada'});
+  if(f.hrs&&s.medHrs&&f.hrs>s.medHrs+3)flags.push({k:'hrs',t:'Jornada de ~'+Math.round(s.medHrs)+' h',why:'tu jornada es de '+f.hrs+' h; la mediana es '+Math.round(s.medHrs)+' h'});
+  if(f.exp!=null&&s.yrsAtYou!=null&&f.exp>s.yrsAtYou+0.5)flags.push({k:'exp',t:'Bajar a '+fmtY(s.yrsAtYou),why:'con tu sueldo el mercado pide '+fmtY(s.yrsAtYou)});
+  s.flags=flags;
+  s.salState=s.pc<25?'r':s.pc<45?'a':'g';
+  s.profState=flags.length>=2?'a':flags.length===1?'a':'g';
+  if(flags.length>=3)s.profState='r';
+  return s;
+}
+function fmtY(y){y=Math.round(y*2)/2;return y===0?'sin experiencia':y===1?'1 año':y+' años'}
+function verdict(s){
+  if(s.salState==='g'&&s.profState==='g')return 'Tu vacante está en mercado. Arrancamos hoy.';
+  if(s.salState==='g')return 'Tu sueldo está en mercado. Lo que frena es el perfil.';
+  if(s.profState==='g')return 'Tu perfil es razonable. Lo que frena es el sueldo.';
+  return 'El sueldo está abajo y el perfil es exigente. Hay que mover uno de los dos.';
+}
+const CH={g:['c-g','en mercado'],a:['c-a','exigente'],r:['c-r','fuera de mercado']};
+const CHS={g:['c-g','en mercado'],a:['c-a','en el límite'],r:['c-r','abajo del mercado']};
+
+/* ---------- Gráficas en HTML (exportan bien) ---------- */
+function domain(s){let lo=Math.min(s.p10,s.you)*0.9,hi=Math.max(s.p90,s.you)*1.06;const st=hi-lo>12000?2000:1000;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;return {lo,hi,st}}
+function X(v,d){return 100*(v-d.lo)/(d.hi-d.lo)}
+function stripHTML(s){
+  const d=domain(s);let h='<div class="strip"><div class="axis"></div>';
+  h+=`<div class="b1" style="left:${X(s.p10,d)}%;width:${X(s.p90,d)-X(s.p10,d)}%"></div>`;
+  h+=`<div class="b2" style="left:${X(s.p25,d)}%;width:${X(s.p75,d)-X(s.p25,d)}%"></div>`;
+  h+=`<div class="med" style="left:${X(s.p50,d)}%"></div><div class="medl" style="left:${X(s.p50,d)}%">Mediana ${fmt(s.p50)}</div>`;
+  h+=`<div class="you" style="left:${X(s.you,d)}%"></div><div class="youd" style="left:${X(s.you,d)}%"></div><div class="youl" style="left:${Math.min(88,Math.max(8,X(s.you,d)))}%">Tu oferta ${fmt(s.you)}</div>`;
+  for(let v=d.lo;v<=d.hi;v+=d.st){if(Math.abs(X(v,d)-X(s.p50,d))<9)continue;h+=`<div class="tk" style="left:${X(v,d)}%">${fmtk(v)}</div>`}
+  return h+'</div><div class="legend"><span><i style="background:#a9b4c6"></i>La mitad central del mercado</span><span><i style="background:#e3e7ee"></i>8 de cada 10 vacantes</span><span><i style="background:#1e4f95;border-radius:50%"></i>Tu vacante</span></div>';
+}
+function dotsHTML(s,f,P){
+  const d=domain(s);const rows=[0,1,2,3];const ry=y=>10+(Math.min(3,Math.round(y))/3)*100;
+  let seed=7;const rnd=()=>((seed=seed*16807%2147483647)/2147483647-.5);
+  let h='<div class="dwrap"><div class="dots">';
+  for(const r of rows){h+=`<div class="rg" style="top:${ry(r)}px"></div><div class="rl" style="top:${ry(r)}px">${r===0?'Sin exp.':r===3?'3+ años':r+(r===1?' año':' años')}</div>`}
+  for(const p of P){if(p.yrs==null)continue;h+=`<div class="dt" style="left:${Math.max(0,Math.min(100,X(p.neto,d)))}%;top:${ry(p.yrs)+rnd()*10}px"></div>`}
+  const yy=ry(f.exp||0);h+=`<div class="yo" style="left:${X(s.you,d)}%;top:${yy}px"></div>`;
+  const xl=X(s.you,d);h+=`<div class="yl" style="${xl>60?'right:'+(100-xl+3)+'%':'left:'+(xl+3)+'%'};top:${yy-22}px">Tú</div>`;
+  for(let v=d.lo;v<=d.hi;v+=d.st*2)h+=`<div class="xt" style="left:${X(v,d)}%">${fmtk(v)}</div>`;
+  return h+'</div></div>';
+}
+function reqHTML(s,f){
+  const R=[];
+  R.push({l:'Carrera terminada o título',v:s.eduHigh,you:ESC_RANK[f.esc]>=3});
+  R.push({l:'Filtra por sexo',v:s.sexReq,you:f.sex!=='indistinto'});
+  if(s.hrsHigh!=null&&f.hrs)R.push({l:'Jornada de '+f.hrs+' h o más',v:s.hrsHigh,you:true});
+  if(s.exp2!=null)R.push({l:Math.max(2,f.exp||0)+'+ años de experiencia',v:s.exp2,you:(f.exp||0)>=2});
+  return R.filter(r=>r.v!=null).map(r=>`<div class="req"><div>${esc(r.l)}<small>${r.you?'Tú lo pides':'Tú no lo pides'}</small></div><div class="bar"><i class="${r.you&&r.v<40?'hot':''}" style="width:${Math.max(2,r.v)}%"></i></div><em>${r.v}%</em></div>`).join('');
+}
+
+/* ---------- Valor borroso: se dibuja en canvas, nunca el número real ---------- */
+function blurred(text,w=170,h=30,size=20){
+  const c=document.createElement('canvas');const k=2;c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.scale(k,k);
+  x.font=`600 ${size}px Geist, Arial`;x.fillStyle='#0b1b33';x.textBaseline='middle';
+  for(let i=0;i<40;i++){x.globalAlpha=.04;x.fillText(text,5+Math.cos(i)*4.6,h/2+Math.sin(i*1.7)*4.6)}
+  return `<img alt="Valor bloqueado" src="${c.toDataURL()}" style="width:${w}px;height:${h}px;vertical-align:middle">`;
+}
+function fakeMoney(v){return '$00,000'}
+
+/* ---------- Documento ---------- */
+function header(f,label){return `<div class="d-head"><div class="wm">TopMarket <i>RH</i></div><div class="d-meta">${esc(label)} · ${fecha}<br>Vigente 7 días${f.vend?' · '+esc(f.vend):''}</div></div>`}
+function band(f,paid){
+  if(paid)return `<div class="band"><div><b>Búsqueda activa: 2 candidatos en 5 días hábiles</b><p>Anticipo recibido. Contamos los 5 días hábiles desde tu anticipo.</p></div><div class="q">Anticipo 30% recibido<br>70% al ingreso del candidato</div></div>`;
+  const fee=f.fee||0;
+  const q=fee?`Honorario <strong>${fmt(fee)}</strong> + IVA<br>30% al activar (${fmt(fee*.3)}) · 70% al ingreso`:'';
+  return `<div class="band"><div><b>Con TopMarket: 2 candidatos en 5 días hábiles</b><p>Contados desde tu anticipo. Responde este mensaje y arrancamos hoy.</p></div><div class="q">${q}</div></div>`;
+}
+function foot(s,f){return `<div class="foot">Fuente: ${s.n} vacantes publicadas con sueldo, ${f.cd==='MTY'?'área metropolitana de Monterrey':'Ciudad de México'}, ${esc(s.period)}. Montos netos mensuales; los brutos se convierten con ISR e IMSS aproximados. Base de vacantes TopMarket 2026.</div>`}
+function onePager(f,s,paid){
+  const fam={label:famLabel(f.fam)};
+  const pa=s.flags.slice(0,3);const FAKE=['Requisito a mover con su dato','Segundo ajuste con su dato de mercado','Tercer ajuste con su dato'];
+  const A=!pa.length?`<ul><li>Tu perfil ya está en lo que pide el mercado.</li></ul>`:paid?`<ul>${pa.map(x=>`<li><b>${esc(x.t)}</b>: ${esc(x.why)}.</li>`).join('')}</ul>`:`<ul>${pa.map((x,i)=>`<li>${blurred(FAKE[i],300,22,13)}</li>`).join('')}</ul>`;
+  const B=`<div class="big">${paid?fmt(s.recLo)+' a '+fmt(s.recHi):blurred('$00,000 a $00,000',230,30,20)}</div><ul><li>Lo que paga el mercado por ${fmtY(f.exp||0)} o más, neto al mes.</li><li>Hoy ofreces ${fmt(s.you)}.</li></ul>`;
+  const H=paid?'<h4>Dos caminos para cubrirla rápido</h4>':'<div class="lock-h"><h4 style="margin:0">Dos caminos para cubrirla rápido</h4><span class="lpill">Se desbloquea al activar con TopMarket</span></div>';
+  return header(f,'Diagnóstico de vacante')+
+  `<div class="d-title"><div><h3>${esc(f.pue)}</h3><p>${esc(f.emp)} · <span style="white-space:nowrap">${f.cd==='MTY'?'Monterrey, N.L.':'Ciudad de México'} · ${f.n||1} vacante${(f.n||1)>1?'s':''}</span></p></div><div class="chips"><span class="chip ${CHS[s.salState][0]}">Sueldo · ${CHS[s.salState][1]}</span><span class="chip ${CH[s.profState][0]}">Perfil · ${CH[s.profState][1]}</span></div></div>`+
+  `<div class="verdict">${verdict(s)}</div>`+
+  `<div class="kpis"><div class="kpi"><span>Tu oferta neta</span><b class="you">${fmt(s.you)}</b></div><div class="kpi"><span>Mediana del mercado</span><b>${fmt(s.p50)}</b></div><div class="kpi"><span>${s.pc>=50?'Pagas más que':'Pagan más que tú'}</span><b>${s.pc>=50?s.pc:100-s.pc}%<small style="font-size:13px;font-weight:500;color:#5b6577"> del mercado</small></b></div><div class="kpi"><span>Vacantes comparadas</span><b>${s.n}</b></div></div>`+
+  `<div class="sec"><h4>Sueldo neto mensual · ${esc(fam.label)} <span>· cada vacante publicada con sueldo</span></h4>${stripHTML(s)}</div>`+
+  `<div class="sec two"><div><h4>Qué experiencia compra cada sueldo</h4>${dotsHTML(s,f,s.P)}</div><div><h4>Tus requisitos contra el mercado <span>· % de vacantes que lo piden</span></h4>${reqHTML(s,f)}</div></div>`+
+  `<div class="sec">${H}<div class="paths"><div class="path"><h5>Camino A <span>· ajustar el perfil, mismo sueldo</span></h5>${A}</div><div class="path"><h5>Camino B <span>· mismo perfil, ajustar el sueldo</span></h5>${B}</div></div></div>`+
+  band(f,paid)+foot(s,f);
+}
+function fullDiag(f,s){
+  const st=(c)=>c==='g'?'ok':c==='a'?'wa':'no';
+  const rows=[
+    ['Sueldo neto mensual',fmt(s.you),'Mediana '+fmt(s.p50),s.salState==='g'?['ok','En mercado']:s.salState==='a'?['wa','En el límite']:['no','Abajo']],
+    ['Experiencia',fmtY(f.exp||0),s.yrsAtYou!=null?'Con tu sueldo: '+fmtY(s.yrsAtYou):'—',(s.yrsAtYou!=null&&(f.exp||0)>s.yrsAtYou+.5)?['wa','Pides más']:['ok','En mercado']],
+    ['Escolaridad',{prepa:'Prepa o técnico',pasante:'Pasante',trunca:'Trunca',terminada:'Terminada',titulado:'Titulado'}[f.esc],s.eduHigh!=null?s.eduHigh+'% pide terminada':'—',(ESC_RANK[f.esc]>=3&&s.eduHigh<50)?['wa','Más exigente que '+(100-s.eduHigh)+'%']:['ok','En mercado']],
+    ['Sexo',{indistinto:'Indistinto',mujer:'Solo mujer',hombre:'Solo hombre'}[f.sex],s.sexReq===0?'Ninguna filtra por sexo':s.sexReq+'% filtra por sexo',f.sex!=='indistinto'?['wa','Reduce el grupo de candidatos']:['ok','En mercado']],
+    ['Edad',(f.e1||'—')+' a '+(f.e2||'—')+' años','Casi ninguna vacante publica edad',['','Sin comparación']],
+    ['Jornada',f.hrs?f.hrs+' h por semana':'—',s.medHrs?'Mediana '+Math.round(s.medHrs)+' h':'—',(f.hrs&&s.medHrs&&f.hrs>s.medHrs+3)?['wa','Más larga que la mediana']:['ok','En mercado']]
+  ];
+  const tb=`<table class="tbl"><thead><tr><th>Requisito</th><th>Tu vacante</th><th>Mercado</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${r[3][0]}">${esc(r[3][1])}</td></tr>`).join('')}</tbody></table>`;
+  const I=BENCH.internal||{};
+  const mini=`<div class="mini"><div><span>Vacantes HH que trabajamos en 2026</span><b>${I.vacantes||'—'}</b></div><div><span>Cierre cuando el sueldo no fue tema</span><b>${I.cierre_sin_sueldo||'—'}</b></div><div><span>Cierre cuando el sueldo fue tema</span><b>${I.cierre_con_sueldo||'—'}</b></div></div>`;
+  const sig=f.sig?`<p style="font-size:12.5px;margin:10px 0 0"><b>Señal de tu vacante:</b> ${esc(f.sig)}</p>`:'';
+  const lock=`<div class="lock"><div class="lock-h"><b>Recomendación TopMarket</b><span class="lpill">Se desbloquea completa al activar con TopMarket</span></div>
+    <div class="lrow"><span>Sueldo neto recomendado para cerrar rápido</span>${blurred(fakeMoney(s.rec),150,30,21)}</div>
+    <div class="lrow"><span>Perfil ajustado, requisito por requisito</span>${blurred('Pasante · 1 año · indistinto · 23–50',300,26,15)}</div>
+    <div class="lrow"><span>Plan de búsqueda y fuentes</span>${blurred('3 fuentes · 12 perfiles · semana 1',300,26,15)}</div>
+    <div class="lrow"><span>${s.n} vacantes comparables con empresa y sueldo</span>${blurred('Empresa · Zona · $00,000 · 0 años',300,26,15)}</div></div>`;
+  return header(f,'Diagnóstico completo')+
+  `<div class="d-title"><div><h3>${esc(f.pue)}</h3><p>${esc(f.emp)} · <span style="white-space:nowrap">${f.cd==='MTY'?'Monterrey, N.L.':'Ciudad de México'}</span></p></div><div class="chips"><span class="chip ${CHS[s.salState][0]}">Sueldo · ${CHS[s.salState][1]}</span><span class="chip ${CH[s.profState][0]}">Perfil · ${CH[s.profState][1]}</span></div></div>`+
+  `<div class="verdict">${verdict(s)}</div>`+
+  `<div class="sec"><h4>Requisito por requisito</h4>${tb}${sig}</div>`+
+  `<div class="sec"><h4>Nuestra data <span>· vacantes HH TopMarket 2026</span></h4>${mini}</div>`+
+  `<div class="sec">${lock}</div>`+
+  band(f)+foot(s,f);
+}
+function emptyDoc(f,a){return header(f,'Diagnóstico de vacante')+`<div class="d-title"><div><h3>${esc(f.pue||'Vacante')}</h3><p>${esc(f.emp||'')}</p></div></div><div class="verdict" style="color:#5b6577">Faltan vacantes de mercado de ${esc(a.famLabel)} en ${f.cd==='MTY'?'Monterrey':'CDMX'} para un diagnóstico confiable${a.n?' (hoy hay '+a.n+')':''}.</div><p style="font-size:14px;color:#5b6577">Pide el benchmark desde el panel de la izquierda. Este documento no se descarga hasta tener ${MIN_N} vacantes o más.</p>`}
+
+function render(){
+  if(!BENCH)return;const f=getForm();CUR=f;const s=analyze(f);CURS=s;
+  $('doc').innerHTML=s.empty?emptyDoc(f,s):(VIEW==='full'?fullDiag(f,s):onePager(f,s,VIEW==='paid'));
+  $('dlPng').disabled=$('dlPdf').disabled=!!s.empty;
+  reqBox(f,s);fit();
+}
+
+/* ---------- Híbrido: benchmark en vivo y pedidos ---------- */
+function reqId(f){return (f.fam==='otra'?'otra-'+slug(f.pue):f.fam)+'__'+f.cd}
+function reqBox(f,s){
+  const show=s.empty||s.n<OK_N;$('reqbox').hidden=!show;if(!show)return;
+  const r=REQ[reqId(f)];const lbl=s.empty?s.famLabel:famLabel(f.fam);
+  let t=s.empty?`Sin benchmark suficiente de ${lbl} en ${CITY[f.cd]}.`:`Muestra chica: ${s.n} vacantes de ${lbl} en ${CITY[f.cd]}. Puedes enviarlo, o pedir más data.`;
+  let can=true;
+  if(r&&r.status==='pendiente'){t+=` Pedido el ${new Date(r.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}. Claude lo agrega en la siguiente hora hábil.`;can=false}
+  else if(r&&r.status==='listo'&&s.empty){t+=' El pedido se cerró sin vacantes suficientes'+(r.nota?': '+r.nota:'')+'.'}
+  if(!DB&&can)t+=' El pedido sale por correo a Sergio; Claude lo agrega en la siguiente hora hábil.';
+  $('reqgo').textContent=DB?'Pedir benchmark de este puesto':'Pedir benchmark por correo';
+  if(f.fam==='otra'&&!(f.pue||'').trim()){t='Escribe el puesto para pedir su benchmark.';can=false}
+  $('reqtxt').textContent=t;$('reqbtns').hidden=!can;
+}
+function mailReq(f){
+  const su='PEDIDO BENCHMARK | '+f.fam+' | '+f.cd+' | '+(f.pue||'').slice(0,80);
+  const bd=['Puesto: '+(f.pue||''),'Familia: '+(f.fam==='otra'?'otra':famLabel(f.fam)),'Ciudad: '+CITY[f.cd],'Vacantes hoy: '+((CURS&&CURS.n)||0),'Vendedora: '+(f.vend||''),'','Enviado desde Diagnóstico de Vacante.'].join('\n');
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=sergio.t@topmarket.com.mx&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd),'_blank','noopener');
+}
+$('reqgo').onclick=async()=>{
+  const f=getForm();const id=reqId(f);if(!DB){mailReq(f);$('reqtxt').textContent='Se abrió el correo con el pedido. Envíalo y listo.';return}$('reqgo').disabled=true;
+  try{await DB.collection('requests').doc(id).set({fam:f.fam,cd:f.cd,puesto:(f.pue||'').slice(0,120),actual:(CURS&&CURS.n)||0,vend:(f.vend||'').slice(0,40),by:UID||null,at:new Date().toISOString(),status:'pendiente'});
+    REQ[id]={status:'pendiente',at:new Date().toISOString()};render();
+  }catch(e){$('reqtxt').textContent=e&&e.code==='invalid_argument'?'Tu acceso es de solo lectura. Pide a Sergio acceso de Contributor.':'No se pudo guardar el pedido. Intenta de nuevo.'}
+  finally{$('reqgo').disabled=false}
+};
+async function initDB(){
+  try{DB=await claude.use('db')}catch(e){DB=null}
+  if(!DB){render();return}
+  try{const u=await claude.use('user');UID=u?await u.id():null}catch(e){}
+  const tm=setTimeout(()=>{if(!LIVE)$('st').textContent+=' · sin conexión a data en vivo'},10000);
+  DB.collection('bench').onSnapshot(snap=>{
+    const o={};for(const d of snap.docs){const v=d.data();if(v&&v.fam&&v.cd&&Array.isArray(v.postings))o[d.id]=v}
+    OVR=o;if(!snap.metadata.fromCache){LIVE=true;clearTimeout(tm)}stat();fillFam();render();
+  },()=>{clearTimeout(tm)});
+  DB.collection('requests').onSnapshot(snap=>{const o={};for(const d of snap.docs)o[d.id]=d.data();REQ=o;if(CUR&&CURS)reqBox(CUR,CURS)},()=>{});
+}
+async function logDiag(kind){
+  if(!DB||!CUR||!CURS||CURS.empty)return;const f=CUR,s=CURS;
+  try{await DB.collection('log').add({at:new Date().toISOString(),kind,view:VIEW,emp:(f.emp||'').slice(0,80),pue:(f.pue||'').slice(0,80),fam:f.fam,cd:f.cd,vend:(f.vend||'').slice(0,40),neto:Math.round(s.you),p50:Math.round(s.p50),pc:s.pc,sueldo:s.salState,perfil:s.profState,n:s.n,by:UID||null})}catch(e){}
+}
+function stat(){
+  let tot=0;for(const k of famKeys())for(const cd of ['MTY','CDMX']){const d=famData(k,cd);if(d)tot+=d.postings.length}
+  $('st').textContent=tot+' vacantes de mercado · base '+BENCH.updated+(Object.keys(OVR).length?' · '+Object.keys(OVR).length+' puestos actualizados en vivo':'');
+}
+function fit(){const w=$('stage').clientWidth-32;const k=Math.min(1,w/816);$('scaler').style.transform=`scale(${k})`;$('scaler').style.width='816px';$('scaler').style.height=(1056*k)+'px';$('stage').style.height=(1056*k+32)+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));
+
+/* ---------- Lectura del PDF ---------- */
+const ANCH=[['emp','como se llama la empresa'],['atiende','nombre de la persona que atiende'],['correo','correo electronico de la persona'],['dir','direccion donde llegaran'],['misma','la direccion a donde van a entrevista'],['cel','celular de la persona'],['pue','nombre de la vacante'],['n','cantidad de vacantes'],['edad','rango de edad'],['sexo','sexo'],['sexof','que tan forzoso es el sexo'],['tras','maximo tiempo viable'],['act','actividades principales'],['ramo','que tan necesaria es la experiencia'],['sem','revisan semanas cotizadas'],['exp','tiempo de experiencia que deben'],['soft','escriba por favor, todos los programas'],['prueba','que tipo de prueba'],['tipoemp','tiene importancia para ud. el tipo de empresa'],['comp','tiene problema que haya trabajado'],['veh','debe contar con vehiculo'],['sal','salario mensual'],['prest','seleccione todos los que apliquen'],['base','el salario que acabas de escribir es'],['bonos','tiene comisiones o bonos'],['bonod','por favor desglosar'],['esc','escolaridad de la vacante'],['hor','horarios laborales'],['pago','periodos de pago'],['banco','banco de pago'],['ext','aceptan candidatos extranjeros'],['desc','como describirias la empresa'],['filtros','que filtros aplican'],['ningreso','tiempo pasa'],['decide','el ultimo tomador']];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[*¿?]/g,'').replace(/[ \t]+/g,' ');
+function segments(raw){
+  const L=raw.split('\n').map(x=>x.trim()).filter(Boolean);const hits=[];
+  L.forEach((l,i)=>{const n=norm(l).trim();for(const [k,a] of ANCH){if(k==='sexo'?/^sexo\s*:?$/.test(n):n.includes(a)){if(!hits.some(h=>h[1]===k))hits.push([i,k]);break}}});
+  const seg={};
+  hits.forEach((h,j)=>{const end=j+1<hits.length?hits[j+1][0]:L.length;seg[h[1]]=L.slice(h[0]+1,end).join('\n').slice(0,600)});
+  return seg;
+}
+function tc(s){s=String(s||'').trim();const L=s.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'');if(L.length<4||L!==L.toUpperCase())return s;
+  const sm=new Set(['de','del','la','las','el','los','en','y','e','o','para','por','con','a']);
+  return s.toLowerCase().split(/(\s+)/).map((w,i)=>/^\s+$/.test(w)?w:/^(s\.a\.|c\.v\.|s\.c\.|r\.l\.|s\.a\.p\.i\.)/.test(w)?w.toUpperCase():(i>0&&sm.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join('')}
+function heur(seg,raw){
+  const o={};const nr=norm(raw);
+  if(seg.emp)o.emp=tc(seg.emp.split('\n')[0].replace(/^empresa\s*/i,'').trim());
+  if(seg.pue)o.pue=tc(seg.pue.split('\n')[0].trim());
+  if(seg.n)o.n=parseInt(seg.n)||1;
+  const sal=norm(seg.sal||'');const m=sal.match(/\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(m){o.sal=Number(m[1].replace(/,/g,''));o.per=/diari/.test(sal)?'diario':/quincen/.test(sal)?'quincenal':/seman/.test(sal)?'semanal':'mensual';}
+  const bm=sal.match(/(?:premio|bono)[^\d$]*\$?\s*([\d,]+)/);if(bm)o.bono=Number(bm[1].replace(/,/g,''));
+  const b=norm(seg.base||sal);o.bas=/neto|libre/.test(b)?'neto':'bruto';
+  const e=norm(seg.exp||'').match(/(\d+(?:\.\d+)?)\s*(ano|mes)/);if(e)o.exp=e[2]==='mes'?Number(e[1])/12:Number(e[1]);
+  const es=norm(seg.esc||'');o.esc=/titul|cedula/.test(es)&&!/sin cedula/.test(es)?'titulado':/terminad/.test(es)?'terminada':/trunc/.test(es)?'trunca':/pasante|estudiante/.test(es)?'pasante':/prepa|tecnic|secund/.test(es)?'prepa':o.esc;
+  const sx=norm(seg.sexo||'');o.sex=/mujer|femen/.test(sx)?'mujer':/hombre|mascul/.test(sx)?'hombre':'indistinto';
+  if(o.sex!=='indistinto'&&/^\s*(no\b|nada|no es forzoso|indistinto)/.test(norm(seg.sexof||'')))o.sex='indistinto';
+  const ed=(seg.edad||'').match(/(\d{2})\D+(\d{2})/);if(ed){o.e1=+ed[1];o.e2=+ed[2]}else{const e1=(seg.edad||'').match(/(\d{2})/);if(e1)o.e1=+e1[1]}
+  const hr=norm(seg.hor||'');const t=[...hr.matchAll(/(\d{1,2})[:.](\d{2})\s*(am|pm)?/g)];
+  if(t.length>=2){const tm=x=>{let h=+x[1]+(+x[2])/60;if(x[3]==='pm'&&h<12)h+=12;return h};const d=tm(t[1])-tm(t[0]);const days=/sabado/.test(hr)?5.5:5;if(d>0&&d<14)o.hrs=Math.round(d*days)}
+  o.fam=classify(seg.pue,seg.act);
+  const d=norm(seg.dir||'')+' '+nr.slice(0,4000);o.cd=/cdmx|ciudad de mexico|edo\. de mexico|estado de mexico|alcaldia/.test(d)&&!/nuevo leon|monterrey|n\.l\./.test(d)?'CDMX':'MTY';
+  return o;
+}
+async function smart(seg,base){
+  try{const sample=await claude.use('sample');if(!sample)return base;
+    const prompt='Eres analista de reclutamiento en México. Convierte esta respuesta del formulario de vacante en JSON con exactamente estas llaves: emp, pue, n, fam ('+famKeys().join('|')+'|otra; elige por el puesto, no por el giro de la empresa), cd (MTY|CDMX), sal (número tal como viene), per (diario|semanal|quincenal|mensual), bas (bruto|neto), bono (bono mensual en pesos, 0 si no hay), exp (años, número), hrs (horas por semana, número o null), esc (prepa|pasante|trunca|terminada|titulado), sex (indistinto|mujer|hombre), e1, e2 (edades, números o null). Usa null si no viene el dato. Responde solo el JSON.\n\n'+JSON.stringify(seg).slice(0,12000);
+    const j=await sample.json(prompt,{modelTier:'quick'});const out={...base};for(const k in j)if(j[k]!==null&&j[k]!==undefined&&j[k]!=='')out[k]=j[k];if(!famKeys().includes(out.fam)&&out.fam!=='otra')out.fam=base.fam;if(out.fam==='otra'&&base.fam!=='otra')out.fam=base.fam;return out;
+  }catch(e){return base}
+}
+function pmsg(t){$('pmsg').hidden=!t;$('pmsg').textContent=t||''}
+async function readPDF(file){
+  pmsg('Leyendo el PDF…');
+  try{
+    const src=`importScripts("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js");`;
+    if(!pdfjsLib.GlobalWorkerOptions.workerPort){pdfjsLib.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let raw='';
+    for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();let lastY=null;for(const it of c.items){const y=it.transform[5];if(lastY!==null&&Math.abs(y-lastY)>2)raw+='\n';else if(lastY!==null)raw+=' ';raw+=it.str;lastY=y}raw+='\n'}
+    await fromText(raw);
+  }catch(e){pmsg('No pude leer este PDF. Pega el texto del correo en la opción de abajo.')}
+}
+async function fromText(raw){
+  const seg=segments(raw);if(Object.keys(seg).length<4){pmsg('No reconozco este documento como respuesta del formulario HH. Revisa que sea el PDF correcto.');return}
+  const h=heur(seg,raw);pmsg('Datos leídos. Afinando con Claude…');
+  const o=await smart(seg,h);
+  const cur=getForm();setForm({...cur,...o,fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
+  render();
+  pmsg(CURS&&CURS.empty?'Leído. No hay benchmark suficiente de este puesto: elige una familia cercana o pide el benchmark.':'Listo. Revisa los datos antes de enviar.');
+}
+$('drop').onclick=()=>$('file').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=e=>{const f=e.target.files[0];if(f)readPDF(f)};
+['dragover','dragenter'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('on')}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('on')}));
+$('drop').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readPDF(f)});
+$('useText').onclick=()=>{const t=$('paste').value.trim();if(t)fromText(t)};
+$('exEPSI').onclick=()=>{setForm(EX.EPSI);pmsg('Ejemplo cargado: EPSI, auxiliar contable, Monterrey.');render()};
+$('exBW').onclick=()=>{setForm(EX.BW);pmsg('Ejemplo cargado: Business Wise, auxiliar contable, CDMX.');render()};
+for(const k of F){const el=$('f_'+k);el.addEventListener('input',render);el.addEventListener('change',render)}
+$('f_cd').addEventListener('change',()=>{fillFam();render()});
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+
+/* ---------- Exportar ---------- */
+function dmsg(t){$('dmsg').hidden=!t;$('dmsg').textContent=t||''}
+async function snap(){
+  await document.fonts.ready;const el=$('doc');const sc=$('scaler');const prev=sc.style.transform;sc.style.transform='none';
+  try{return await html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false})}finally{sc.style.transform=prev}
+}
+function fname(ext){const f=CUR||{};const base=({paid:'OnePager-pagado',quote:'OnePager-cotizacion',full:'Diagnostico-completo'}[VIEW]||'Diagnostico')+'-'+(f.pue||'vacante')+'-'+(f.emp||'').split(' ').slice(0,2).join('-');return base.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'-').replace(/-+/g,'-')+'.'+ext}
+async function save(kind){
+  dmsg('Preparando archivo…');
+  try{
+    let dl=null;try{dl=await claude.use('downloads')}catch(e){dl=null}
+    const c=await snap();let blob;
+    if(kind==='png'){blob=await new Promise(r=>c.toBlob(r,'image/png'))}
+    else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'letter'});pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',0,0,612,792);blob=pdf.output('blob')}
+    if(dl)await dl.save({filename:fname(kind),data:blob});else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname(kind);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    dmsg('Archivo listo.');setTimeout(()=>dmsg(''),2500);logDiag(kind);
+  }catch(e){dmsg(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo generar el archivo. Intenta de nuevo.')}
+}
+$('dlPdf').onclick=()=>save('pdf');$('dlPng').onclick=()=>save('png');
+
+/* ---------- Arranque ---------- */
+(async()=>{for(const u of (window.BENCH_URLS||['bench.json'])){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}throw new Error('sin data')})().then(b=>{BENCH=b;
+  stat();setForm(EX.EPSI);pmsg('Ejemplo cargado: EPSI, auxiliar contable, Monterrey. Sube un PDF para hacer el tuyo.');render();initDB();
+}).catch(()=>{$('st').textContent='No se pudo cargar la data de mercado.'});
+}
+</script>
+
+</body>
+</html>
