@@ -12,21 +12,25 @@ body.locked>*:not(#gate):not(script):not(style):not(link){display:none!important
 #gate .lg{display:inline-block;background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:10px}#gate .lg img{height:30px;width:auto;display:block}
 #gate p{margin:0 0 16px;color:var(--mut);font-size:13px}
 #gate label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
-#gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+#gate input,#gate select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
 #gate button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #gate .err{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
 </style>
 </head>
 <body>
 <div id="gate"><form id="gf" autocomplete="off"><div class="lg"><img src="data:image/png;base64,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" alt="TopMarket"></div><p>Diagnóstico de Vacante · uso interno de ventas</p>
-<label for="gp">Contraseña</label><input id="gp" type="password" autofocus><button type="submit">Entrar</button><div class="err" id="ge"></div></form></div>
+<label for="gw">¿Quién eres?</label><select id="gw"><option value="">Elige…</option><option>Evelyn</option><option>Cecilia</option><option>Sergio</option><option>Otra persona</option></select>
+<label for="gp" style="margin-top:10px">Contraseña</label><input id="gp" type="password"><button type="submit">Entrar</button><div class="err" id="ge"></div></form></div>
 <script>
 window.BENCH_URLS=["https://raw.githubusercontent.com/futureproof92-artist/diagn-stico-de-vacante/main/public/bench.json", "/bench.json"];
+window.LOG_URL='https://hook.us2.make.com/co8iwu2urqstj04gs1wupte4eu1siwwb';
+window.REG_URL='https://hook.us2.make.com/k1rjwuduvim0zggrfz1atl7ke6p59wq9';
 (function(){var H='12685a0af11e8b2a3a241bf1f0e610d6e809f82509915b417964c37f124b4f71',K='tm_diag_ok';document.body.classList.add('locked');
-try{if(localStorage.getItem(K)===H)document.body.classList.remove('locked')}catch(e){}
+try{if(localStorage.getItem(K)===H&&localStorage.getItem('tm_diag_user'))document.body.classList.remove('locked')}catch(e){}
 async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-document.getElementById('gf').addEventListener('submit',async function(ev){ev.preventDefault();var v=document.getElementById('gp').value;
-if(await sha(v)===H){try{localStorage.setItem(K,H)}catch(e){}document.body.classList.remove('locked');window.dispatchEvent(new Event('resize'))}else{document.getElementById('ge').textContent='Contraseña incorrecta.'}});})();
+document.getElementById('gf').addEventListener('submit',async function(ev){ev.preventDefault();var v=document.getElementById('gp').value,w=document.getElementById('gw').value;
+if(!w){document.getElementById('ge').textContent='Elige tu nombre.';return}
+if(await sha(v)===H){try{localStorage.setItem(K,H);localStorage.setItem('tm_diag_user',w)}catch(e){}document.body.classList.remove('locked');window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('tm-unlock'))}else{document.getElementById('ge').textContent='Contraseña incorrecta.'}});})();
 </script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -71,6 +75,17 @@ button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .msg{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:7px;background:var(--soft)}
+.msg.warn{background:#fdf1dc;color:#7a4f0e}
+.prs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px}
+.prs label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink)}
+.prs input{width:auto;margin:0}
+.modal{position:fixed;inset:0;background:rgba(11,18,32,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;z-index:50;overflow:auto}
+.mcard{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:1000px;padding:20px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mh b{font-size:18px}
+.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 16px}
+.rk div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.rk span{display:block;font-size:12px;color:var(--mut)}.rk b{font-size:22px;font-weight:600}
+.rt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 18px}.rt th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}.rt td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.rwrap{overflow-x:auto}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
 .tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;color:var(--mut)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -142,6 +157,12 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
 .req.main>div:first-child{font-weight:600}
 .req.main small{color:#9a6512;font-weight:600}
 .path .big{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:2px 0}
+.path .big small{font-size:12px;font-weight:500;color:#5b6577;letter-spacing:0}
+.ksub{display:block;font-size:11.5px;color:#5b6577;margin-top:2px;font-weight:500}
+.favor{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:12.5px;color:#0b1b33}
+.favor b{font-size:12px;color:#5b6577;font-weight:600}
+.favor span{display:inline-flex;align-items:center;gap:6px}
+.favor i{width:7px;height:7px;border-radius:50%;background:#1f8f45;display:inline-block}
 .band{position:absolute;left:0;right:0;bottom:40px;background:#122f61;color:#fff;padding:13px 48px;display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:center}
 .band b{display:block;font-size:17px;letter-spacing:-.015em;font-weight:600;line-height:1.2}
 .band p{margin:3px 0 0;font-size:12px;color:#c9d4e6}
@@ -170,7 +191,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
 <div class="wrap">
   <div class="top">
     <h1>Diagnóstico de vacante <span>· TopMarket HH</span></h1>
-    <div class="st" id="st">Cargando data de mercado…</div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="st" id="st">Cargando data de mercado…</div><button id="regBtn" hidden>Registros</button></div>
   </div>
 
   <div class="grid">
@@ -201,15 +222,19 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
           <div><label for="f_fam">Familia de puesto</label><select id="f_fam"></select></div>
           <div><label for="f_cd">Ciudad</label><select id="f_cd"><option value="MTY">Monterrey</option><option value="CDMX">CDMX</option></select></div>
         </div>
+        <p class="note" id="cmpline"></p>
         <div class="msg" id="reqbox" hidden><span id="reqtxt"></span><div class="btns" id="reqbtns" hidden><button id="reqgo">Pedir benchmark de este puesto</button></div></div>
         <div class="row">
           <div><label for="f_sal">Sueldo</label><input id="f_sal" type="number" step="0.01" min="0"></div>
           <div><label for="f_per">Periodo</label><select id="f_per"><option value="mensual">Mensual</option><option value="quincenal">Quincenal</option><option value="semanal">Semanal</option><option value="diario">Diario</option></select></div>
         </div>
         <div class="row">
-          <div><label for="f_bas">El sueldo es</label><select id="f_bas"><option value="bruto">Bruto</option><option value="neto">Neto (libre)</option></select></div>
+          <div><label for="f_bas">El sueldo es</label><select id="f_bas"><option value="">Elige…</option><option value="bruto">Bruto</option><option value="neto">Neto (libre)</option></select></div>
           <div><label for="f_bono">Bono mensual (bruto)</label><input id="f_bono" type="number" min="0"></div>
         </div>
+        <label>Prestaciones que da el cliente</label>
+        <div class="prs" id="prs"><label><input type="checkbox" value="vales"> Vales</label><label><input type="checkbox" value="fondo"> Fondo de ahorro</label><label><input type="checkbox" value="comedor"> Comedor</label><label><input type="checkbox" value="transporte"> Transporte</label><label><input type="checkbox" value="sgmm"> Gastos médicos</label></div>
+        <label for="f_skl">Conocimientos que pide (software, máquinas, licencias, idioma)</label><input id="f_skl" placeholder="Ej. CONTPAQi, Excel">
         <div class="row">
           <div><label for="f_exp">Años de experiencia</label><input id="f_exp" type="number" min="0" step="0.5"></div>
           <div hidden><label for="f_hrs">Horas por semana</label><input id="f_hrs" type="number" min="0"></div>
@@ -239,13 +264,15 @@ details summary{cursor:pointer;font-size:13px;color:var(--mut)}
         <button id="dlPng">Descargar PNG</button>
         <button id="dlPdf" class="pri">Descargar PDF</button>
       </div>
+      <div class="msg warn" id="vmsg" hidden><span id="vtxt"></span> <button id="vfix" hidden></button></div>
       <div class="msg" id="dmsg" hidden></div>
       <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="doc" id="doc"></div></div></div>
-      <p class="note">Montos en pesos netos mensuales (lo que el candidato recibe libre). Brutos convertidos con tablas de ISR e IMSS aproximadas.</p>
+      <p class="note">El mercado se muestra en neto mensual (lo que el candidato recibe libre). La oferta del cliente se muestra como la capturaste.</p>
     </div>
   </div>
 </div>
 
+<div class="modal" id="regM" hidden><div class="mcard"><div class="mh"><b>Registros</b><button id="regX">Cerrar</button></div><div id="regBody"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -305,77 +332,119 @@ function fillFam(){
   if(cur)sel.value=cur;
 }
 const EX={
-  EPSI:{emp:'Especialistas en Productos de Seguridad Industrial, S.A. de C.V.',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'MTY',sal:616.11,per:'diario',bas:'bruto',bono:1000,exp:1,hrs:51,esc:'terminada',sex:'indistinto',e1:25,e2:45,fee:18483,vend:'Evelyn',sig:''},
-  BW:{emp:'Business Wise Asesores',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'CDMX',sal:12000,per:'mensual',bas:'neto',bono:0,exp:1,hrs:40,esc:'trunca',sex:'indistinto',e1:23,e2:60,fee:12000,vend:'Evelyn',sig:''}
+  EPSI:{emp:'Especialistas en Productos de Seguridad Industrial, S.A. de C.V.',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'MTY',sal:616.11,per:'diario',bas:'bruto',bono:1000,exp:1,hrs:51,esc:'terminada',sex:'indistinto',e1:25,e2:45,fee:18483,vend:'Evelyn',sig:'',skl:'',pr:[]},
+  BW:{emp:'Business Wise Asesores',pue:'Auxiliar contable',n:1,fam:'aux_contable',cd:'CDMX',sal:12000,per:'mensual',bas:'neto',bono:0,exp:1,hrs:40,esc:'trunca',sex:'indistinto',e1:23,e2:60,fee:12000,vend:'Evelyn',sig:'',skl:'',pr:[]}
 };
-const F=['emp','pue','n','fam','cd','sal','per','bas','bono','exp','hrs','esc','sex','e1','e2','fee','vend','sig'];
-function setForm(o){if(o.cd)$('f_cd').value=o.cd;fillFam();for(const k of F){const el=$('f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]}}
-function getForm(){const o={};for(const k of F){const el=$('f_'+k);o[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value}return o}
+const F=['emp','pue','n','fam','cd','sal','per','bas','bono','exp','hrs','esc','sex','e1','e2','fee','vend','sig','skl'];
+function setForm(o){if(o.cd)$('f_cd').value=o.cd;fillFam();for(const k of F){const el=$('f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]}if(o.sinsal)$('f_sal').value='';if(Array.isArray(o.pr))document.querySelectorAll('#prs input').forEach(x=>x.checked=o.pr.includes(x.value))}
+function getForm(){const o={};for(const k of F){const el=$('f_'+k);o[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value}o.pr=[...document.querySelectorAll('#prs input:checked')].map(x=>x.value);return o}
 
 /* ---------- Estadística ---------- */
 function q(a,p){if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
 function pct(a,v){if(!a.length)return NaN;return Math.round(100*a.filter(x=>x<=v).length/a.length)}
 const ESC_RANK={prepa:0,pasante:1,trunca:2,terminada:3,titulado:4};
+const OPER=new Set(['almacenista','chofer','tecnico_mantenimiento','tecnico_refrigeracion','tecnico_seguridad','electricista','supervisor_produccion','jefe_almacen']);
+const BENL={bono:'Bono de asistencia o puntualidad',vales:'Vales de despensa',comedor:'Comedor',transporte:'Transporte',fondo:'Fondo de ahorro',sgmm:'Seguro de gastos médicos'};
+const BENS={bono:'Bonos',vales:'Vales de despensa',comedor:'Comedor',transporte:'Transporte',fondo:'Fondo de ahorro',sgmm:'Gastos médicos'};
+const BENR={vales:/vales|despensa/,comedor:/comedor/,transporte:/transporte/,fondo:/fondo de ahorro/,sgmm:/gastos medicos|sgmm/};
+const SKT={contpaq:[/contpaq/,'CONTPAQi'],sap:[/\bsap\b/,'SAP'],excel:[/excel/,'Excel'],aspel:[/aspel|\bcoi\b|\bnoi\b/,'Aspel'],office:[/office/,'Office'],ingles:[/ingles/,'Inglés'],licencia:[/licencia/,'Licencia de manejo'],montacargas:[/montacarg/,'Montacargas'],autocad:[/autocad/,'AutoCAD'],plc:[/\bplc\b/,'PLC'],soldadura:[/soldad/,'Soldadura'],nomina:[/nomina/,'Nómina']};
+function skCodes(t){t=norm(t||'');return Object.keys(SKT).filter(k=>SKT[k][0].test(t))}
+const PERD={mensual:1,quincenal:2,semanal:4.33,diario:30.4};
+const PERW={mensual:'mensual',quincenal:'quincenal',semanal:'semanal',diario:'diario'};
+function grossFromNet(n){let lo=n,hi=n*2;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(netOf(m)<n)lo=m;else hi=m}return (lo+hi)/2}
+function money(v){return '$'+Math.round(v).toLocaleString('es-MX')}
+function stepR(v,per){const st=per==='diario'?5:per==='semanal'?50:100;return Math.ceil(v/st)*st}
+/* Oferta del cliente en neto mensual total (sueldo + bono fijo) */
+function offerNet(f){
+  if(!(f.sal>0))return null;
+  const grossM=f.bas==='bruto'?toMonthly(f.sal,f.per):null;
+  let you=f.bas==='bruto'?netOf(grossM):toMonthly(f.sal,f.per);let bn=0;
+  if(f.bono>0){const g=grossM||grossFromNet(you);bn=f.bono-(isr(g+f.bono)-isr(g))-0.025*f.bono;you+=bn}
+  return {you,bn};
+}
+/* Neto mensual total del mercado -> sueldo base en el periodo y la base que usó el cliente */
+function toClient(netTotal,f,bn){const netBase=netTotal-(bn||0);const m=f.bas==='bruto'?grossFromNet(netBase):netBase;return m/PERD[f.per||'mensual']}
+function offerTxt(f){return f.sal>0?money(f.sal)+' '+PERW[f.per||'mensual']+' '+(f.bas==='neto'?'neto':'bruto')+(f.bono>0?' + bono '+fmt(f.bono):''):'por definir'}
 function analyze(f){
   const D=f.fam==='otra'?null:famData(f.fam,f.cd);
   if(!D||D.postings.length<MIN_N)return {empty:true,famLabel:f.fam==='otra'?(f.pue||'este puesto'):famLabel(f.fam),n:D?D.postings.length:0};
-  const P=D.postings;const nets=P.map(p=>p.neto);
-  const grossM=f.bas==='bruto'?toMonthly(f.sal||0,f.per):null;
-  let you=f.bas==='bruto'?netOf(grossM):toMonthly(f.sal||0,f.per);
-  if(f.bono){const g=(grossM||you*1.2);you+= f.bono*(1-(isr(g+f.bono)-isr(g))/f.bono-0.025)}
-  const s={P,period:D.period,n:P.length,p10:q(nets,.1),p25:q(nets,.25),p50:q(nets,.5),p75:q(nets,.75),p90:q(nets,.9),you,pc:pct(nets,you)};
-  const withY=P.filter(p=>p.yrs!=null);
+  const ALL=D.postings;
+  const of=offerNet(f);const nos=!of;const you=of?of.you:null;
+  /* Banda de experiencia: con 8 o más vacantes de experiencia similar, el sueldo se compara contra esas */
+  const band=f.exp==null?[]:ALL.filter(p=>p.yrs!=null&&Math.abs(p.yrs-f.exp)<=1);
+  const P=band.length>=8?band:ALL;const nets=P.map(p=>p.neto);
+  const s={ALL,P,band:P!==ALL,nAll:ALL.length,period:D.period,n:P.length,p10:q(nets,.1),p25:q(nets,.25),p50:q(nets,.5),p75:q(nets,.75),p90:q(nets,.9),you,nos,bn:of?of.bn:0};
+  s.tier=s.n>=15?'full':s.n>=10?'mid':'small';
+  s.pc=nos?null:pct(nets,you);
+  const withY=ALL.filter(p=>p.yrs!=null);
   s.medYrs=withY.length?q(withY.map(p=>p.yrs),.5):null;
-  const near=withY.filter(p=>Math.abs(p.neto-you)<=Math.max(1500,you*.12));
+  const near=nos?[]:withY.filter(p=>Math.abs(p.neto-you)<=Math.max(1500,you*.12));
   s.yrsAtYou=near.length>=3?q(near.map(p=>p.yrs),.5):s.medYrs;
-  const same=P.filter(p=>p.yrs!=null&&p.yrs>=(f.exp||0));
-  const base=same.length>=5?same:P;
-  s.recLo=q(base.map(p=>p.neto),.5);s.recHi=q(base.map(p=>p.neto),.75);
-  s.rec=Math.ceil(q(base.map(p=>p.neto),.7)/250)*250;
-  const withE=P.filter(p=>p.edu);const withS=P;const withH=P.filter(p=>p.hrs);
-  s.eduHigh=withE.length?Math.round(100*withE.filter(p=>ESC_RANK[p.edu]>=3).length/withE.length):null;
-  s.eduPasante=withE.length?Math.round(100*withE.filter(p=>ESC_RANK[p.edu]<=1).length/withE.length):null;
-  s.sexReq=Math.round(100*withS.filter(p=>p.sex&&p.sex!=='indistinto').length/withS.length);
-  s.medHrs=withH.length?q(withH.map(p=>p.hrs),.5):null;
-  s.hrsHigh=withH.length?Math.round(100*withH.filter(p=>p.hrs>=(f.hrs||99)).length/withH.length):null;
-  s.exp2=withY.length?Math.round(100*withY.filter(p=>p.yrs>=Math.max(2,f.exp||0)).length/withY.length):null;
+  const withE=ALL.filter(p=>p.edu);
+  s.eduHigh=withE.length>=5?Math.round(100*withE.filter(p=>ESC_RANK[p.edu]>=3).length/withE.length):null;
+  s.sexReq=Math.round(100*ALL.filter(p=>p.sex&&p.sex!=='indistinto').length/ALL.length);
+  s.exp2=withY.length>=5?Math.round(100*withY.filter(p=>p.yrs>=Math.max(2,f.exp||0)).length/withY.length):null;
   const expReq=withY.length?Math.round(100*withY.filter(p=>p.yrs>=(f.exp||0)).length/withY.length):null;
-  /* banderas de perfil. Horarios y jornada no cuentan: suelen venir mal capturados y restan credibilidad. */
+  /* Conocimientos del cliente contra los anuncios que listan conocimientos */
+  const withK=ALL.filter(p=>Array.isArray(p.sk));s.sk=[];
+  if(withK.length>=6)for(const c of skCodes(f.skl))s.sk.push({c,l:SKT[c][1],v:Math.round(100*withK.filter(p=>p.sk.includes(c)).length/withK.length)});
+  /* Prestaciones que anuncia el mercado (puestos operativos) */
+  const withB=ALL.filter(p=>Array.isArray(p.ben));s.ben=[];
+  if(OPER.has(f.fam)&&withB.length>=6)for(const c of Object.keys(BENS))s.ben.push({c,l:BENS[c],v:Math.round(100*withB.filter(p=>p.ben.includes(c)).length/withB.length)});
+  s.ben.sort((a,b)=>b.v-a.v);
+  /* Frenos de perfil. Horarios y jornada no cuentan: suelen venir mal capturados y restan credibilidad. */
   const flags=[];
-  if(f.sex!=='indistinto')flags.push({k:'sex',t:'Sexo indistinto',sh:'filtrar por sexo',ac:'abrir a sexo indistinto',kp:'Filtro por sexo',sev:100-s.sexReq,why:s.sexReq===0?'ninguna de las '+s.n+' vacantes publicadas filtra por sexo':(100-s.sexReq)+'% de las vacantes publicadas no filtra por sexo'});
+  if(f.sex!=='indistinto')flags.push({k:'sex',t:'Sexo indistinto',sh:'filtrar por sexo',ac:'abrir a sexo indistinto',kp:'Filtro por sexo',sev:100-s.sexReq,why:s.sexReq===0?'ninguna de las '+s.nAll+' vacantes publicadas filtra por sexo':(100-s.sexReq)+'% de las vacantes publicadas no filtra por sexo'});
   if(ESC_RANK[f.esc]>=3&&s.eduHigh!=null&&s.eduHigh<50)flags.push({k:'esc',t:'Aceptar pasante o trunca',sh:'pedir carrera terminada',ac:'aceptar pasante o trunca',kp:'Carrera terminada',sev:100-s.eduHigh,why:'solo '+s.eduHigh+'% de las vacantes pide carrera terminada'});
-  if(f.exp!=null&&s.yrsAtYou!=null&&f.exp>s.yrsAtYou+0.5)flags.push({k:'exp',t:'Bajar a '+fmtY(s.yrsAtYou),sh:'pedir '+fmtY(f.exp)+' de experiencia',ac:'pedir '+fmtY(s.yrsAtYou)+' de experiencia',kp:fmtY(f.exp)+' de exp.',sev:expReq!=null?100-expReq:50,why:'con tu sueldo el mercado pide '+fmtY(s.yrsAtYou)});
+  if(!nos&&f.exp!=null&&s.yrsAtYou!=null&&f.exp>s.yrsAtYou+0.5)flags.push({k:'exp',t:'Aceptar '+fmtY(s.yrsAtYou),sh:'pedir '+fmtY(f.exp)+' de experiencia',ac:'aceptar '+fmtY(s.yrsAtYou)+' de experiencia',kp:fmtY(f.exp)+' de exp.',sev:expReq!=null?100-expReq:50,why:'con tu sueldo, el mercado contrata perfiles con '+fmtY(s.yrsAtYou)});
+  for(const k of s.sk)if(k.v<30)flags.push({k:'sk_'+k.c,t:k.l+' como deseable',sh:'pedir '+k.l,ac:'dejar '+k.l+' como deseable',kp:k.l,sev:100-k.v,why:'solo '+k.v+'% de las vacantes pide '+k.l});
   flags.sort((a,b)=>b.sev-a.sev);if(flags[0])flags[0].main=true;
   s.flags=flags;s.main=flags[0]||null;
+  s.salState=nos?'n':s.pc<25?'r':s.pc<45?'a':'g';
+  s.profState=flags.length?'a':'g';
   /* Camino B: de la oferta del cliente hacia arriba. Nunca un rango abajo de su oferta. */
-  const pool=base.map(p=>p.neto);let hiB=q(pool,.75);if(hiB<you*1.03)hiB=q(pool,.9);if(hiB<you*1.03)hiB=you*1.10;
-  s.bLo=you;s.bHi=Math.ceil(hiB/100)*100;s.top=you>=s.p90;
-  s.salState=s.pc<25?'r':s.pc<45?'a':'g';
-  s.profState=flags.length>=2?'a':flags.length===1?'a':'g';
-  if(flags.length>=3)s.profState='r';
+  const same=P.filter(p=>p.yrs!=null&&p.yrs>=(f.exp||0));const pool=(same.length>=5?same:P).map(p=>p.neto);
+  if(nos){s.sLo=Math.round(s.p50/500)*500;s.sHi=Math.max(s.sLo+1000,Math.ceil(s.p75/500)*500)}
+  else{
+    let hiB=q(pool,.75);if(hiB<you*1.03&&s.tier!=='small')hiB=q(pool,.9);if(hiB<you*1.03)hiB=you*1.10;
+    s.top=you>=(s.tier==='small'?s.p75:s.p90);
+    let hi=stepR(toClient(hiB,f,s.bn),f.per);if(hi<=f.sal)hi=stepR(f.sal*1.10,f.per);
+    s.bLoC=f.sal;s.bHiC=hi;
+  }
+  /* A favor: lo que la vacante ya tiene bien, máximo 3 */
+  const fav=[];
+  if(s.salState==='g')fav.push('Pagas bien');
+  if(f.bono>0)fav.push('Bono de '+fmt(f.bono)+' al mes');
+  for(const c of (f.pr||[])){const m=s.ben.find(b=>b.c===c);fav.push(m&&m.v<50?BENL[c]+' (pocas vacantes lo dan)':BENL[c])}
+  if(!nos&&f.exp!=null&&!flags.some(x=>x.k==='exp'))fav.push('Experiencia en mercado');
+  if(s.eduHigh!=null&&!flags.some(x=>x.k==='esc'))fav.push('Escolaridad en mercado');
+  if(f.sex==='indistinto')fav.push('Sin filtro de sexo');
+  s.fav=fav.slice(0,3);
   return s;
 }
 function fmtY(y){y=Math.round(y*2)/2;return y===0?'sin experiencia':y===1?'1 año':y+' años'}
 function verdict(s){
-  if(s.salState==='g'&&!s.main)return 'Pagas bien y tu perfil está en mercado. Arrancamos hoy.';
-  if(s.salState==='g')return 'Pagas bien. Lo que frena es '+s.main.sh+'.';
-  if(!s.main)return 'Tu perfil está en mercado. Lo que frena es el sueldo.';
-  return 'Para cubrirla rápido conviene subir el sueldo o '+s.main.ac+'.';
+  const m=s.main;
+  if(s.salState==='n')return 'Te proponemos un rango de sueldo con base en '+s.n+' vacantes publicadas.'+(m?' Lo que más frena es '+m.sh+'.':'');
+  if(s.salState==='g')return m?'Pagas bien. Lo que frena es '+m.sh+'.':'Tu vacante está lista para cubrirse rápido.';
+  if(s.salState==='a')return m?'Conviene mover el sueldo o '+m.ac+'.':'Tu perfil está en mercado. Un ajuste de sueldo acelera la búsqueda.';
+  return m?'Para cubrirla rápido hay que mover el sueldo o '+m.ac+'.':'Tu perfil está en mercado. Lo que frena es el sueldo.';
 }
-const CH={g:['c-g','en mercado'],a:['c-a','con ajustes'],r:['c-a','con ajustes']};
-const CHS={g:['c-g','pagas bien'],a:['c-a','en el límite'],r:['c-r','abajo del mercado']};
+const CH={g:['c-g','en mercado'],a:['c-a','con ajustes']};
+const CHS={g:['c-g','pagas bien'],a:['c-a','cerca del mercado'],r:['c-r','abajo del mercado'],n:['c-a','por definir']};
+const SALW={g:'Pagas bien',a:'Cerca del mercado',r:'Abajo del mercado',n:'Por definir'};
 
 /* ---------- Gráficas en HTML (exportan bien) ---------- */
-function domain(s){let lo=Math.min(s.p10,s.you)*0.9,hi=Math.max(s.p90,s.you)*1.06;const st=hi-lo>12000?2000:1000;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;return {lo,hi,st}}
+function domain(s){const y=s.nos?s.p50:s.you;let lo=Math.min(s.p10,y)*0.9,hi=Math.max(s.p90,y)*1.06;const st=hi-lo>12000?2000:1000;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;return {lo,hi,st}}
 function X(v,d){return 100*(v-d.lo)/(d.hi-d.lo)}
 function stripHTML(s){
-  const d=domain(s);let h='<div class="strip"><div class="axis"></div>';
-  h+=`<div class="b1" style="left:${X(s.p10,d)}%;width:${X(s.p90,d)-X(s.p10,d)}%"></div>`;
+  const d=domain(s);let h='<div class="strip"><div class="axis"></div>';const full=s.tier==='full';
+  if(full)h+=`<div class="b1" style="left:${X(s.p10,d)}%;width:${X(s.p90,d)-X(s.p10,d)}%"></div>`;
   h+=`<div class="b2" style="left:${X(s.p25,d)}%;width:${X(s.p75,d)-X(s.p25,d)}%"></div>`;
-  const showMed=s.you<s.p50;if(showMed)h+=`<div class="med" style="left:${X(s.p50,d)}%"></div><div class="medl" style="left:${X(s.p50,d)}%">Mediana ${fmt(s.p50)}</div>`;
-  h+=`<div class="you" style="left:${X(s.you,d)}%"></div><div class="youd" style="left:${X(s.you,d)}%"></div><div class="youl" style="left:${Math.min(88,Math.max(8,X(s.you,d)))}%">Tu oferta ${fmt(s.you)}</div>`;
+  const showMed=!s.nos&&s.you<s.p50;if(showMed)h+=`<div class="med" style="left:${X(s.p50,d)}%"></div><div class="medl" style="left:${X(s.p50,d)}%">Mediana ${fmt(s.p50)}</div>`;
+  if(!s.nos)h+=`<div class="you" style="left:${X(s.you,d)}%"></div><div class="youd" style="left:${X(s.you,d)}%"></div><div class="youl" style="left:${Math.min(86,Math.max(10,X(s.you,d)))}%">Tu oferta ≈ ${fmt(s.you)} neto</div>`;
   for(let v=d.lo;v<=d.hi;v+=d.st){if(showMed&&Math.abs(X(v,d)-X(s.p50,d))<9)continue;h+=`<div class="tk" style="left:${X(v,d)}%">${fmtk(v)}</div>`}
-  return h+'</div><div class="legend"><span><i style="background:#a9b4c6"></i>La mitad central del mercado</span><span><i style="background:#e3e7ee"></i>8 de cada 10 vacantes</span><span><i style="background:#1e4f95;border-radius:50%"></i>Tu vacante</span></div>';
+  return h+`</div><div class="legend"><span><i style="background:#a9b4c6"></i>La mitad central del mercado</span>${full?'<span><i style="background:#e3e7ee"></i>8 de cada 10 vacantes</span>':''}${s.nos?'':'<span><i style="background:#1e4f95;border-radius:50%"></i>Tu vacante</span>'}</div>`;
 }
 function dotsHTML(s,f,P){
   const d=domain(s);const rows=[0,1,2,3];const ry=y=>10+(Math.min(3,Math.round(y))/3)*100;
@@ -383,19 +452,22 @@ function dotsHTML(s,f,P){
   let h='<div class="dwrap"><div class="dots">';
   for(const r of rows){h+=`<div class="rg" style="top:${ry(r)}px"></div><div class="rl" style="top:${ry(r)}px">${r===0?'Sin exp.':r===3?'3+ años':r+(r===1?' año':' años')}</div>`}
   for(const p of P){if(p.yrs==null)continue;h+=`<div class="dt" style="left:${Math.max(0,Math.min(100,X(p.neto,d)))}%;top:${ry(p.yrs)+rnd()*10}px"></div>`}
-  if(s.you<s.p50){const yy=ry(f.exp||0);h+=`<div class="yo" style="left:${X(s.you,d)}%;top:${yy}px"></div>`;
+  if(!s.nos&&s.you<s.p50){const yy=ry(f.exp||0);h+=`<div class="yo" style="left:${X(s.you,d)}%;top:${yy}px"></div>`;
   const xl=X(s.you,d);h+=`<div class="yl" style="${xl>60?'right:'+(100-xl+3)+'%':'left:'+(xl+3)+'%'};top:${yy-22}px">Tú</div>`}
   for(let v=d.lo;v<=d.hi;v+=d.st*2)h+=`<div class="xt" style="left:${X(v,d)}%">${fmtk(v)}</div>`;
   return h+'</div></div>';
 }
+function barsHTML(R,mk){return R.map(r=>{const m=mk&&r.k===mk;return `<div class="req${m?' main':''}"><div>${esc(r.l)}<small>${m?'Tú lo pides · freno principal':esc(r.sub||'')}</small></div><div class="bar"><i class="${m?'hot':''}" style="width:${Math.max(2,r.v)}%"></i></div><em>${r.v}%</em></div>`}).join('')}
 function reqHTML(s,f){
   const R=[];
-  const mk=s.main?s.main.k:null;
-  R.push({k:'esc',l:'Carrera terminada o título',v:s.eduHigh,you:ESC_RANK[f.esc]>=3});
-  R.push({k:'sex',l:'Filtra por sexo',v:s.sexReq,you:f.sex!=='indistinto'});
-  if(s.exp2!=null)R.push({k:'exp',l:Math.max(2,f.exp||0)+'+ años de experiencia',v:s.exp2,you:(f.exp||0)>=2});
-  return R.filter(r=>r.v!=null).map(r=>{const m=r.k===mk;return `<div class="req${m?' main':''}"><div>${esc(r.l)}<small>${m?'Tú lo pides · freno principal':r.you?'Tú lo pides':'Tú no lo pides'}</small></div><div class="bar"><i class="${m?'hot':''}" style="width:${Math.max(2,r.v)}%"></i></div><em>${r.v}%</em></div>`}).join('');
+  if(s.eduHigh!=null)R.push({k:'esc',l:'Carrera terminada o título',v:s.eduHigh,sub:ESC_RANK[f.esc]>=3?'Tú lo pides':'Tú no lo pides'});
+  R.push({k:'sex',l:'Filtra por sexo',v:s.sexReq,sub:f.sex!=='indistinto'?'Tú lo pides':'Tú no lo pides'});
+  if(s.exp2!=null)R.push({k:'exp',l:Math.max(2,f.exp||0)+'+ años de experiencia',v:s.exp2,sub:(f.exp||0)>=2?'Tú lo pides':'Tú no lo pides'});
+  for(const k of s.sk.slice(0,2))R.push({k:'sk_'+k.c,l:'Pide '+k.l,v:k.v,sub:'Tú lo pides'});
+  const mk=s.main?s.main.k:null;const out=R.filter(r=>r.k===mk).concat(R.filter(r=>r.k!==mk));
+  return barsHTML(out.slice(0,4),mk);
 }
+function benHTML(s,f){const pr=f.pr||[];return barsHTML(s.ben.slice(0,5).map(b=>({k:'b_'+b.c,l:b.l,v:b.v,sub:pr.includes(b.c)?'Tú lo das':''})),null)}
 
 /* ---------- Valor borroso: se dibuja en canvas, nunca el número real ---------- */
 function blurred(text,w=170,h=30,size=20){
@@ -404,7 +476,6 @@ function blurred(text,w=170,h=30,size=20){
   for(let i=0;i<40;i++){x.globalAlpha=.04;x.fillText(text,5+Math.cos(i)*4.6,h/2+Math.sin(i*1.7)*4.6)}
   return `<img alt="Valor bloqueado" src="${c.toDataURL()}" style="width:${w}px;height:${h}px;vertical-align:middle">`;
 }
-function fakeMoney(v){return '$00,000'}
 
 /* ---------- Documento ---------- */
 const LOGO='data:image/png;base64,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';
@@ -415,56 +486,54 @@ function band(f,paid){
   const q=fee?`Honorario <strong>${fmt(fee)}</strong> + IVA<br>30% al activar (${fmt(fee*.3)}) · 70% al ingreso`:'';
   return `<div class="band"><div><b>Con TopMarket: 2 candidatos en 5 días hábiles</b><p>Contados desde tu anticipo. Responde este mensaje y arrancamos hoy.</p></div><div class="q">${q}</div></div>`;
 }
-function foot(s,f){return `<div class="foot">Fuente: ${s.n} vacantes publicadas con sueldo, ${f.cd==='MTY'?'área metropolitana de Monterrey':'Ciudad de México'}, ${esc(s.period)}. Montos netos mensuales; los brutos se convierten con ISR e IMSS aproximados. Base de vacantes TopMarket 2026.</div>`}
+function foot(s,f){return `<div class="foot">Fuente: ${s.n} vacantes publicadas con sueldo${s.band?' y experiencia similar':''}, ${f.cd==='MTY'?'área metropolitana de Monterrey':'Ciudad de México'}, ${esc(s.period)}. Montos del mercado en neto mensual; los brutos se convierten con ISR e IMSS aproximados. Tu oferta se muestra como la capturaste. Base de vacantes TopMarket 2026.</div>`}
 function onePager(f,s,paid){
-  const fam={label:famLabel(f.fam)};
-  const pa=s.flags.slice(0,3);const FAKE=['Requisito a mover con su dato','Segundo ajuste con su dato de mercado','Tercer ajuste con su dato'];
+  const fam={label:famLabel(f.fam)};const per=PERW[f.per||'mensual'],bas=f.bas==='neto'?'neto':'bruto';
+  const pa=s.flags.slice(0,2);const FAKE=['Requisito a mover con su dato','Segundo ajuste con su dato de mercado'];
   const A=!pa.length?`<ul><li>Tu perfil ya está en lo que pide el mercado.</li></ul>`:paid?`<ul>${pa.map(x=>x.main?`<li class="main"><b>${esc(x.t)}</b>: ${esc(x.why)}. <span class="mtag">Freno principal</span></li>`:`<li><b>${esc(x.t)}</b>: ${esc(x.why)}.</li>`).join('')}</ul>`:`<ul>${pa.map((x,i)=>`<li>${blurred(FAKE[i],300,22,13)}</li>`).join('')}</ul>`;
-  const bTxt=s.salState==='g'?'Pagas bien: tu sueldo está acorde al mercado.':'Hoy ofreces '+fmt(s.you)+' neto al mes.';
-  const B=s.top?`<div class="big">Mantén ${fmt(s.you)}</div><ul><li>${bTxt}</li><li>Tu sueldo ya atrae candidatos; el ajuste que acelera está en el perfil.</li></ul>`:`<div class="big">${paid?fmt(s.bLo)+' a '+fmt(s.bHi):blurred('$00,000 a $00,000',230,30,20)}</div><ul><li>${bTxt}</li><li>${paid?'Con este rango, neto al mes, llegan más candidatos con el mismo perfil.':'El rango para cerrar más rápido se desbloquea al activar.'}</li></ul>`;
+  let B,bTitle='mismo perfil, ajustar el sueldo';
+  if(s.nos){bTitle='rango de sueldo sugerido';B=`<div class="big">${paid?fmt(s.sLo)+' a '+fmt(s.sHi):blurred('$00,000 a $00,000',230,30,20)}<small> neto mensual</small></div><ul><li>Con base en lo que pagan ${s.n} vacantes publicadas.</li><li>${paid?'Con este rango llegan candidatos con el perfil que pides.':'El rango se desbloquea al activar.'}</li></ul>`}
+  else if(s.top){B=`<div class="big">Mantén ${money(f.sal)}<small> ${per} ${bas}</small></div><ul><li>Pagas bien: tu sueldo está acorde al mercado.</li><li>El ajuste que acelera está en el perfil.</li></ul>`}
+  else{
+    const l1=s.salState==='g'?'Pagas bien: tu sueldo está acorde al mercado.':s.salState==='r'?'El mercado arranca en '+fmt(s.p25)+' neto al mes.':'Tu sueldo está cerca del mercado.';
+    B=`<div class="big">${paid?money(s.bLoC)+' a '+money(s.bHiC):blurred('$00,000 a $00,000',230,30,20)}<small> ${per} ${bas}${f.bono>0?' + bono':''}</small></div><ul><li>${l1}</li><li>${paid?'Con este rango llegan más candidatos con el mismo perfil.':'El rango para cerrar más rápido se desbloquea al activar.'}</li></ul>`;
+  }
   const H=paid?'<h4>Dos caminos para cubrirla rápido</h4>':'<div class="lock-h"><h4 style="margin:0">Dos caminos para cubrirla rápido</h4><span class="lpill">Se desbloquea al activar con TopMarket</span></div>';
+  const kOffer=s.nos?`<div class="kpi"><span>Tu oferta</span><b style="font-size:17px">Por definir</b></div>`:`<div class="kpi"><span>Tu oferta</span><b class="you">${money(f.sal)}</b><small class="ksub">${per} ${bas}${f.bono>0?' + bono '+fmt(f.bono):''}</small></div>`;
+  const k3=(!s.nos&&s.you<s.p50)?`<div class="kpi"><span>Mediana del mercado</span><b>${fmt(s.p50)}</b><small class="ksub">neto mensual</small></div>`:`<div class="kpi"><span>Freno principal</span><b style="font-size:17px">${s.main?esc(s.main.kp):'Ninguno'}</b></div>`;
+  const kpis=`<div class="kpis">${kOffer}<div class="kpi"><span>Tu sueldo</span><b style="font-size:17px">${SALW[s.salState]}</b></div>${k3}<div class="kpi"><span>Vacantes comparadas</span><b>${s.n}</b>${s.band?'<small class="ksub">con experiencia similar</small>':''}</div></div>`;
+  const fav=s.fav.length?`<div class="favor"><b>A favor</b>${s.fav.map(x=>`<span><i></i>${esc(x)}</span>`).join('')}</div>`:'';
+  const left=s.ben.length?`<div><h4>Prestaciones que anuncia el mercado <span>· % de vacantes</span></h4>${benHTML(s,f)}</div>`:`<div><h4>Qué experiencia compra cada sueldo</h4>${dotsHTML(s,f,s.P)}</div>`;
   return header(f,'Diagnóstico de vacante')+
   `<div class="d-title"><div><h3>${esc(f.pue)}</h3><p>${esc(f.emp)} · <span style="white-space:nowrap">${f.cd==='MTY'?'Monterrey, N.L.':'Ciudad de México'} · ${f.n||1} vacante${(f.n||1)>1?'s':''}</span></p></div><div class="chips"><span class="chip ${CHS[s.salState][0]}">Sueldo · ${CHS[s.salState][1]}</span><span class="chip ${CH[s.profState][0]}">Perfil · ${CH[s.profState][1]}</span></div></div>`+
-  `<div class="verdict">${verdict(s)}</div>`+
-  `<div class="kpis"><div class="kpi"><span>Tu oferta neta</span><b class="you">${fmt(s.you)}</b></div><div class="kpi"><span>Tu sueldo</span><b style="font-size:17px">${{g:'Pagas bien',a:'En el límite',r:'Abajo del mercado'}[s.salState]}</b></div>${s.you<s.p50?`<div class="kpi"><span>Mediana del mercado</span><b>${fmt(s.p50)}</b></div>`:`<div class="kpi"><span>Freno principal</span><b style="font-size:17px">${s.main?esc(s.main.kp):'Ninguno'}</b></div>`}<div class="kpi"><span>Vacantes comparadas</span><b>${s.n}</b></div></div>`+
-  `<div class="sec"><h4>Sueldo neto mensual · ${esc(fam.label)} <span>· cada vacante publicada con sueldo</span></h4>${stripHTML(s)}</div>`+
-  `<div class="sec two"><div><h4>Qué experiencia compra cada sueldo</h4>${dotsHTML(s,f,s.P)}</div><div><h4>Tus requisitos contra el mercado <span>· % de vacantes que lo piden</span></h4>${reqHTML(s,f)}</div></div>`+
-  `<div class="sec">${H}<div class="paths"><div class="path"><h5>Camino A <span>· ajustar el perfil, mismo sueldo</span></h5>${A}</div><div class="path"><h5>Camino B <span>· mismo perfil, ajustar el sueldo</span></h5>${B}</div></div></div>`+
+  `<div class="verdict">${verdict(s)}</div>`+fav+kpis+
+  `<div class="sec"><h4>Sueldo neto mensual · ${esc(fam.label)} <span>· cada vacante publicada con sueldo${s.band?' y experiencia similar':''}</span></h4>${stripHTML(s)}</div>`+
+  `<div class="sec two">${left}<div><h4>Tus requisitos contra el mercado <span>· % de vacantes que lo piden</span></h4>${reqHTML(s,f)}</div></div>`+
+  `<div class="sec">${H}<div class="paths"><div class="path"><h5>Camino A <span>· ajustar el perfil, mismo sueldo</span></h5>${A}</div><div class="path"><h5>Camino B <span>· ${bTitle}</span></h5>${B}</div></div></div>`+
   band(f,paid)+foot(s,f);
-}
-function fullDiag(f,s){
-  const st=(c)=>c==='g'?'ok':c==='a'?'wa':'no';
-  const rows=[
-    ['Sueldo neto mensual',fmt(s.you),'Mediana '+fmt(s.p50),s.salState==='g'?['ok','En mercado']:s.salState==='a'?['wa','En el límite']:['no','Abajo']],
-    ['Experiencia',fmtY(f.exp||0),s.yrsAtYou!=null?'Con tu sueldo: '+fmtY(s.yrsAtYou):'—',(s.yrsAtYou!=null&&(f.exp||0)>s.yrsAtYou+.5)?['wa','Pides más']:['ok','En mercado']],
-    ['Escolaridad',{prepa:'Prepa o técnico',pasante:'Pasante',trunca:'Trunca',terminada:'Terminada',titulado:'Titulado'}[f.esc],s.eduHigh!=null?s.eduHigh+'% pide terminada':'—',(ESC_RANK[f.esc]>=3&&s.eduHigh<50)?['wa','Más exigente que '+(100-s.eduHigh)+'%']:['ok','En mercado']],
-    ['Sexo',{indistinto:'Indistinto',mujer:'Solo mujer',hombre:'Solo hombre'}[f.sex],s.sexReq===0?'Ninguna filtra por sexo':s.sexReq+'% filtra por sexo',f.sex!=='indistinto'?['wa','Reduce el grupo de candidatos']:['ok','En mercado']],
-    ['Edad',(f.e1||'—')+' a '+(f.e2||'—')+' años','Casi ninguna vacante publica edad',['','Sin comparación']],
-    ['Jornada',f.hrs?f.hrs+' h por semana':'—',s.medHrs?'Mediana '+Math.round(s.medHrs)+' h':'—',(f.hrs&&s.medHrs&&f.hrs>s.medHrs+3)?['wa','Más larga que la mediana']:['ok','En mercado']]
-  ];
-  const tb=`<table class="tbl"><thead><tr><th>Requisito</th><th>Tu vacante</th><th>Mercado</th><th>Lectura</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${r[3][0]}">${esc(r[3][1])}</td></tr>`).join('')}</tbody></table>`;
-  const I=BENCH.internal||{};
-  const mini=`<div class="mini"><div><span>Vacantes HH que trabajamos en 2026</span><b>${I.vacantes||'—'}</b></div><div><span>Cierre cuando el sueldo no fue tema</span><b>${I.cierre_sin_sueldo||'—'}</b></div><div><span>Cierre cuando el sueldo fue tema</span><b>${I.cierre_con_sueldo||'—'}</b></div></div>`;
-  const sig=f.sig?`<p style="font-size:12.5px;margin:10px 0 0"><b>Señal de tu vacante:</b> ${esc(f.sig)}</p>`:'';
-  const lock=`<div class="lock"><div class="lock-h"><b>Recomendación TopMarket</b><span class="lpill">Se desbloquea completa al activar con TopMarket</span></div>
-    <div class="lrow"><span>Sueldo neto recomendado para cerrar rápido</span>${blurred(fakeMoney(s.rec),150,30,21)}</div>
-    <div class="lrow"><span>Perfil ajustado, requisito por requisito</span>${blurred('Pasante · 1 año · indistinto · 23–50',300,26,15)}</div>
-    <div class="lrow"><span>Plan de búsqueda y fuentes</span>${blurred('3 fuentes · 12 perfiles · semana 1',300,26,15)}</div>
-    <div class="lrow"><span>${s.n} vacantes comparables con empresa y sueldo</span>${blurred('Empresa · Zona · $00,000 · 0 años',300,26,15)}</div></div>`;
-  return header(f,'Diagnóstico completo')+
-  `<div class="d-title"><div><h3>${esc(f.pue)}</h3><p>${esc(f.emp)} · <span style="white-space:nowrap">${f.cd==='MTY'?'Monterrey, N.L.':'Ciudad de México'}</span></p></div><div class="chips"><span class="chip ${CHS[s.salState][0]}">Sueldo · ${CHS[s.salState][1]}</span><span class="chip ${CH[s.profState][0]}">Perfil · ${CH[s.profState][1]}</span></div></div>`+
-  `<div class="verdict">${verdict(s)}</div>`+
-  `<div class="sec"><h4>Requisito por requisito</h4>${tb}${sig}</div>`+
-  `<div class="sec"><h4>Nuestra data <span>· vacantes HH TopMarket 2026</span></h4>${mini}</div>`+
-  `<div class="sec">${lock}</div>`+
-  band(f)+foot(s,f);
 }
 function emptyDoc(f,a){return header(f,'Diagnóstico de vacante')+`<div class="d-title"><div><h3>${esc(f.pue||'Vacante')}</h3><p>${esc(f.emp||'')}</p></div></div><div class="verdict" style="color:#5b6577">Faltan vacantes de mercado de ${esc(a.famLabel)} en ${f.cd==='MTY'?'Monterrey':'CDMX'} para un diagnóstico confiable${a.n?' (hoy hay '+a.n+')':''}.</div><p style="font-size:14px;color:#5b6577">Pide el benchmark desde el panel de la izquierda. Este documento no se descarga hasta tener ${MIN_N} vacantes o más.</p>`}
 
+function vcheck(f,s){
+  const out=[];let block=false,fix=null;
+  if(s.empty)return {block:true,out,fix};
+  if(f.sal>0&&!f.bas){out.push('Confirma si el sueldo es bruto o neto.');block=true}
+  if(f.sal>0&&f.bas){
+    const lo=s.p10*0.45,hi=s.p90*2.2;const nn=p=>{const m=toMonthly(f.sal,p);return f.bas==='bruto'?netOf(m):m};
+    const v=nn(f.per);
+    if(v<lo||v>hi){block=true;for(const p of ['diario','semanal','quincenal','mensual']){const w=nn(p);if(p!==f.per&&w>=lo&&w<=hi){fix=p;break}}
+      out.push(money(f.sal)+' '+PERW[f.per]+' no es un sueldo realista para este puesto.'+(fix?' ¿Es '+PERW[fix]+'?':' Revisa el monto.'))}
+  }
+  if(!(f.sal>0))out.push('Sin sueldo: el documento propone un rango con base en el mercado.');
+  return {block,out,fix};
+}
 function render(){
   if(!BENCH)return;const f=getForm();CUR=f;const s=analyze(f);CURS=s;
-  $('doc').innerHTML=s.empty?emptyDoc(f,s):(VIEW==='full'?fullDiag(f,s):onePager(f,s,VIEW==='paid'));
-  $('dlPng').disabled=$('dlPdf').disabled=!!s.empty;
+  $('doc').innerHTML=s.empty?emptyDoc(f,s):onePager(f,s,VIEW==='paid');
+  const v=vcheck(f,s);$('vmsg').hidden=!v.out.length;$('vtxt').textContent=v.out.join(' ');
+  $('vfix').hidden=!v.fix;if(v.fix){$('vfix').textContent='Cambiar a '+PERW[v.fix];$('vfix').onclick=()=>{$('f_per').value=v.fix;render()}}
+  $('dlPng').disabled=$('dlPdf').disabled=v.block;
+  $('cmpline').textContent=s.empty?'':'Se compara contra: '+famLabel(f.fam)+' · '+CITY[f.cd]+' · '+s.nAll+' vacantes'+(s.band?' ('+s.n+' con experiencia similar)':'');
   reqBox(f,s);fit();
 }
 
@@ -488,7 +557,7 @@ function mailReq(f){
   window.open('https://mail.google.com/mail/?view=cm&fs=1&to=sergio.t@topmarket.com.mx&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd),'_blank','noopener');
 }
 $('reqgo').onclick=async()=>{
-  const f=getForm();const id=reqId(f);if(!DB){mailReq(f);$('reqtxt').textContent='Se abrió el correo con el pedido. Envíalo y listo.';return}$('reqgo').disabled=true;
+  const f=getForm();const id=reqId(f);logEvent('pedido',{fam:f.fam,cd:f.cd,puesto:(f.pue||'').slice(0,80),n:(CURS&&CURS.n)||0});if(!DB){mailReq(f);$('reqtxt').textContent='Se abrió el correo con el pedido. Envíalo y listo.';return}$('reqgo').disabled=true;
   try{await DB.collection('requests').doc(id).set({fam:f.fam,cd:f.cd,puesto:(f.pue||'').slice(0,120),actual:(CURS&&CURS.n)||0,vend:(f.vend||'').slice(0,40),by:UID||null,at:new Date().toISOString(),status:'pendiente'});
     REQ[id]={status:'pendiente',at:new Date().toISOString()};render();
   }catch(e){$('reqtxt').textContent=e&&e.code==='invalid_argument'?'Tu acceso es de solo lectura. Pide a Sergio acceso de Contributor.':'No se pudo guardar el pedido. Intenta de nuevo.'}
@@ -505,9 +574,15 @@ async function initDB(){
   },()=>{clearTimeout(tm)});
   DB.collection('requests').onSnapshot(snap=>{const o={};for(const d of snap.docs)o[d.id]=d.data();REQ=o;if(CUR&&CURS)reqBox(CUR,CURS)},()=>{});
 }
-async function logDiag(kind){
-  if(!DB||!CUR||!CURS||CURS.empty)return;const f=CUR,s=CURS;
-  try{await DB.collection('log').add({at:new Date().toISOString(),kind,view:VIEW,emp:(f.emp||'').slice(0,80),pue:(f.pue||'').slice(0,80),fam:f.fam,cd:f.cd,vend:(f.vend||'').slice(0,40),neto:Math.round(s.you),p50:Math.round(s.p50),pc:s.pc,sueldo:s.salState,perfil:s.profState,n:s.n,by:UID||null})}catch(e){}
+function who(){try{return localStorage.getItem('tm_diag_user')||''}catch(e){return ''}}
+function logEvent(kind,data){
+  const rec={ts:new Date().toISOString(),kind,who:who()||((CUR&&CUR.vend)||''),data:JSON.stringify(data||{}).slice(0,3500)};
+  try{if(window.LOG_URL)fetch(window.LOG_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(rec)})}catch(e){}
+  if(DB){try{DB.collection('log').add({at:rec.ts,kind,who:rec.who,...(data||{}),by:UID||null})}catch(e){}}
+}
+function snapshot(){
+  const f=CUR||getForm(),s=CURS||{};
+  return {emp:(f.emp||'').slice(0,90),pue:(f.pue||'').slice(0,80),fam:f.fam,cd:f.cd,vista:VIEW==='paid'?'pagado':'cotizacion',oferta:offerTxt(f),neto:s.you?Math.round(s.you):null,sueldo:SALW[s.salState]||'',freno:s.main?s.main.kp:'',ajustes:(s.flags||[]).slice(0,2).map(x=>x.t),caminoB:s.nos?(s.sLo+'-'+s.sHi+' neto'):(s.bLoC?s.bLoC+'-'+s.bHiC+' '+PERW[f.per]+' '+f.bas:''),n:s.n||0,fee:f.fee||null,vend:(f.vend||'').slice(0,40),esc:f.esc,sex:f.sex,exp:f.exp,skl:f.skl||''};
 }
 function stat(){
   let tot=0;for(const k of famKeys())for(const cd of ['MTY','CDMX']){const d=famData(k,cd);if(d)tot+=d.postings.length}
@@ -534,10 +609,18 @@ function heur(seg,raw){
   if(seg.emp)o.emp=tc(seg.emp.split('\n')[0].replace(/^empresa\s*/i,'').trim());
   if(seg.pue)o.pue=tc(seg.pue.split('\n')[0].trim());
   if(seg.n)o.n=parseInt(seg.n)||1;
-  const sal=norm(seg.sal||'');const m=sal.match(/\$?\s*([\d,]+(?:\.\d+)?)/);
-  if(m){o.sal=Number(m[1].replace(/,/g,''));o.per=/diari/.test(sal)?'diario':/quincen/.test(sal)?'quincenal':/seman/.test(sal)?'semanal':'mensual';}
-  const bm=sal.match(/(?:premio|bono)[^\d$]*\$?\s*([\d,]+)/);if(bm)o.bono=Number(bm[1].replace(/,/g,''));
-  const b=norm(seg.base||sal);o.bas=/neto|libre/.test(b)?'neto':'bruto';
+  const sal=norm(seg.sal||'').replace(/(\d+(?:[.,]\d+)?)\s*(mil|k)\b/g,(a,n)=>String(Math.round(parseFloat(n.replace(',','.'))*1000)));
+  const num=x=>Number(String(x).replace(/,/g,''));
+  const rg=sal.match(/\$?\s*([\d,]+(?:\.\d+)?)\s*(?:a|al|-|y|hasta)\s*\$?\s*([\d,]+(?:\.\d+)?)/);
+  const m=sal.match(/\$?\s*([\d,]+(?:\.\d+)?)/);
+  if(rg&&num(rg[2])>num(rg[1])&&num(rg[2])<num(rg[1])*2)o.sal=num(rg[2]);else if(m&&num(m[1])>=50)o.sal=num(m[1]);
+  if(o.sal){o.per=/diari/.test(sal)?'diario':/quincen/.test(sal)?'quincenal':/seman/.test(sal)?'semanal':'mensual'}
+  else if(/convenir|segun|competitivo|negociable/.test(sal)){o.sinsal=true}
+  const bm=sal.match(/(?:premio|bono)[^\d$]*\$?\s*([\d,]+)/);if(bm)o.bono=num(bm[1]);
+  const bd=norm(seg.bonod||'');if(!o.bono&&/asistencia|puntualidad|despensa/.test(bd)&&!/productiv|comision|venta/.test(bd)){const x=bd.match(/\$\s*([\d,]+)/);if(x)o.bono=num(x[1])}
+  const bt=norm(seg.base||'');o.bas=/neto|libre/.test(bt)?'neto':/bruto/.test(bt)?'bruto':/neto|libre/.test(sal)?'neto':/bruto/.test(sal)?'bruto':'';
+  const so=(seg.soft||'').replace(/\s+/g,' ').trim();if(so&&!/^(no|ninguno|ninguna|n\/a|na|no aplica)\b/.test(norm(so)))o.skl=so.slice(0,120);
+  const pt=norm((seg.prest||'')+' '+(seg.bonod||''));o.pr=Object.keys(BENR).filter(c=>BENR[c].test(pt));
   const e=norm(seg.exp||'').match(/(\d+(?:\.\d+)?)\s*(ano|mes)/);if(e)o.exp=e[2]==='mes'?Number(e[1])/12:Number(e[1]);
   const es=norm(seg.esc||'');o.esc=/titul|cedula/.test(es)&&!/sin cedula/.test(es)?'titulado':/terminad/.test(es)?'terminada':/trunc/.test(es)?'trunca':/pasante|estudiante/.test(es)?'pasante':/prepa|tecnic|secund/.test(es)?'prepa':o.esc;
   const sx=norm(seg.sexo||'');o.sex=/mujer|femen/.test(sx)?'mujer':/hombre|mascul/.test(sx)?'hombre':'indistinto';
@@ -551,7 +634,7 @@ function heur(seg,raw){
 }
 async function smart(seg,base){
   try{const sample=await claude.use('sample');if(!sample)return base;
-    const prompt='Eres analista de reclutamiento en México. Convierte esta respuesta del formulario de vacante en JSON con exactamente estas llaves: emp, pue, n, fam ('+famKeys().join('|')+'|otra; elige por el puesto, no por el giro de la empresa), cd (MTY|CDMX), sal (número tal como viene), per (diario|semanal|quincenal|mensual), bas (bruto|neto), bono (bono mensual en pesos, 0 si no hay), exp (años, número), hrs (horas por semana, número o null), esc (prepa|pasante|trunca|terminada|titulado), sex (indistinto|mujer|hombre), e1, e2 (edades, números o null). Usa null si no viene el dato. Responde solo el JSON.\n\n'+JSON.stringify(seg).slice(0,12000);
+    const prompt='Eres analista de reclutamiento en México. Convierte esta respuesta del formulario de vacante en JSON con exactamente estas llaves: emp, pue, n, fam ('+famKeys().join('|')+'|otra; elige por el puesto, no por el giro de la empresa), cd (MTY|CDMX), sal (número tal como viene; si es rango, el tope; null si no hay número), per (diario|semanal|quincenal|mensual), bas (bruto|neto, null si no lo dice), bono (bono fijo mensual en pesos por asistencia, puntualidad o despensa; 0 si no hay; no cuentes bonos de productividad o comisiones), skl (conocimientos que pide: software, máquinas, licencias, idioma; texto corto o null), exp (años, número), hrs (horas por semana, número o null), esc (prepa|pasante|trunca|terminada|titulado), sex (indistinto|mujer|hombre), e1, e2 (edades, números o null). Usa null si no viene el dato. Responde solo el JSON.\n\n'+JSON.stringify(seg).slice(0,12000);
     const j=await sample.json(prompt,{modelTier:'quick'});const out={...base};for(const k in j)if(j[k]!==null&&j[k]!==undefined&&j[k]!=='')out[k]=j[k];if(!famKeys().includes(out.fam)&&out.fam!=='otra')out.fam=base.fam;if(out.fam==='otra'&&base.fam!=='otra')out.fam=base.fam;return out;
   }catch(e){return base}
 }
@@ -570,8 +653,9 @@ async function fromText(raw){
   const seg=segments(raw);if(Object.keys(seg).length<4){pmsg('No reconozco este documento como respuesta del formulario HH. Revisa que sea el PDF correcto.');return}
   const h=heur(seg,raw);pmsg('Datos leídos. Afinando con Claude…');
   const o=await smart(seg,h);
-  const cur=getForm();setForm({...cur,...o,fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
-  render();
+  const cur=getForm();if(o.bas===null)o.bas='';setForm({...cur,...o,fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
+  if(o.bas==='')$('f_bas').value='';
+  render();logEvent('analisis',snapshot());
   pmsg(CURS&&CURS.empty?'Leído. No hay benchmark suficiente de este puesto: elige una familia cercana o pide el benchmark.':'Listo. Revisa los datos antes de enviar.');
 }
 $('drop').onclick=()=>$('file').click();
@@ -585,6 +669,7 @@ $('exEPSI').onclick=()=>{setForm(EX.EPSI);pmsg('Ejemplo cargado: EPSI, auxiliar 
 $('exBW').onclick=()=>{setForm(EX.BW);pmsg('Ejemplo cargado: Business Wise, auxiliar contable, CDMX.');render()};
 for(const k of F){const el=$('f_'+k);el.addEventListener('input',render);el.addEventListener('change',render)}
 $('f_cd').addEventListener('change',()=>{fillFam();render()});
+document.querySelectorAll('#prs input').forEach(x=>x.addEventListener('change',render));
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
 
 /* ---------- Exportar ---------- */
@@ -602,7 +687,7 @@ async function save(kind){
     if(kind==='png'){blob=await new Promise(r=>c.toBlob(r,'image/png'))}
     else{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'letter'});pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',0,0,612,792);blob=pdf.output('blob')}
     if(dl)await dl.save({filename:fname(kind),data:blob});else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname(kind);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-    dmsg('Archivo listo.');setTimeout(()=>dmsg(''),2500);logDiag(kind);
+    dmsg('Archivo listo.');setTimeout(()=>dmsg(''),2500);logEvent('descarga',{...snapshot(),archivo:kind});
   }catch(e){dmsg(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo generar el archivo. Intenta de nuevo.')}
 }
 $('dlPdf').onclick=()=>save('pdf');$('dlPng').onclick=()=>save('png');
@@ -610,7 +695,34 @@ $('dlPdf').onclick=()=>save('pdf');$('dlPng').onclick=()=>save('png');
 /* ---------- Arranque ---------- */
 (async()=>{for(const u of (window.BENCH_URLS||['bench.json'])){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}throw new Error('sin data')})().then(b=>{BENCH=b;
   stat();setForm(EX.EPSI);pmsg('Ejemplo cargado: EPSI, auxiliar contable, Monterrey. Sube un PDF para hacer el tuyo.');render();initDB();
+  onUnlocked(()=>{const u=who();if(u){$('f_vend').value=u;render()}let first=true;try{first=!sessionStorage.getItem('tm_diag_s');sessionStorage.setItem('tm_diag_s','1')}catch(e){}if(first)logEvent('acceso',{})});
 }).catch(()=>{$('st').textContent='No se pudo cargar la data de mercado.'});
+function onUnlocked(fn){if(!document.body.classList.contains('locked'))fn();else window.addEventListener('tm-unlock',fn,{once:true})}
+
+/* ---------- Registros (solo con contraseña; la valida el servidor) ---------- */
+async function sha256hex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+if(window.REG_URL)$('regBtn').hidden=false;
+$('regBtn').onclick=()=>{$('regM').hidden=false;let k=null;try{k=sessionStorage.getItem('tm_reg_k')}catch(e){}if(k)regLoad(k);else regAsk()};
+$('regX').onclick=()=>{$('regM').hidden=true};
+function regAsk(msg){$('regBody').innerHTML=`<form id="rgf" style="max-width:340px"><label for="rgp">Contraseña de registros</label><input id="rgp" type="password" autocomplete="off"><div class="btns"><button class="pri" type="submit">Ver registros</button></div><p class="note" id="rge">${msg?esc(msg):''}</p></form>`;$('rgp').focus();$('rgf').onsubmit=async e=>{e.preventDefault();regLoad(await sha256hex($('rgp').value))}}
+async function regLoad(k){
+  $('regBody').innerHTML='<p class="note">Cargando…</p>';
+  try{const r=await fetch(window.REG_URL+'?key='+encodeURIComponent(k),{cache:'no-store'});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+    if(!r.ok||!j||typeof j!=='object'){try{sessionStorage.removeItem('tm_reg_k')}catch(e){}regAsk('Contraseña incorrecta o registros no disponibles.');return}
+    try{sessionStorage.setItem('tm_reg_k',k)}catch(e){}regRender(j)
+  }catch(e){regAsk('No se pudo conectar. Intenta de nuevo.')}
+}
+function rtbl(cols,rows){if(!rows||!rows.length)return '<p class="note">Sin datos todavía.</p>';return `<div class="rwrap"><table class="rt"><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]]==null?'':String(r[c[0]]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function regRender(j){
+  const k=j.kpis||{};const card=(l,v)=>`<div><span>${esc(l)}</span><b>${esc(v==null?'—':String(v))}</b></div>`;
+  $('regBody').innerHTML=`<p class="note">Actualizado: ${esc(j.actualizado||'—')}${j.periodo?' · '+esc(j.periodo):''}</p>
+  <div class="rk">${card('Accesos',k.accesos)}${card('PDF analizados',k.analisis)}${card('Documentos descargados',k.descargas)}${card('Clientes analizados',k.clientes)}${card('Anticipos pagados',k.anticipos)}${card('Conversión',k.conversion)}</div>
+  <h4>Por vendedora</h4>${rtbl([['nombre','Vendedora'],['accesos','Accesos'],['analisis','Analizados'],['descargas','Descargas'],['anticipos','Anticipos']],j.por_vendedora)}
+  <h4>Análisis y resultado</h4>${rtbl([['fecha','Fecha'],['vendedora','Vendedora'],['empresa','Empresa'],['puesto','Puesto'],['sueldo','Sueldo'],['freno','Freno principal'],['vista','Documento'],['estado','Resultado'],['camino','Camino'],['nota','Nota']],j.analisis)}
+  <h4>Uso por día</h4>${rtbl([['fecha','Fecha'],['accesos','Accesos'],['analisis','Analizados'],['descargas','Descargas']],j.por_dia)}
+  <h4>Últimos accesos</h4>${rtbl([['fecha','Fecha'],['nombre','Quién']],j.accesos)}
+  ${(j.notas||[]).length?'<h4>Notas</h4><ul>'+j.notas.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':''}`;
+}
 }
 </script>
 
