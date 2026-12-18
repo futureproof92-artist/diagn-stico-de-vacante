@@ -699,11 +699,23 @@ async function readPDF(file){
     if(!pdfjsLib.GlobalWorkerOptions.workerPort){pdfjsLib.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}
     const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let raw='';
     for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();let lastY=null;for(const it of c.items){const y=it.transform[5];if(lastY!==null&&Math.abs(y-lastY)>2)raw+='\n';else if(lastY!==null)raw+=' ';raw+=it.str;lastY=y}raw+='\n'}
-    await fromText(raw);
-  }catch(e){pmsg('No pude leer este PDF. Pega el texto del correo en la opción de abajo.')}
+    let ocr=false;
+    if(raw.replace(/\s/g,'').length<80){ocr=true;try{raw=await ocrPDF(pdf)}catch(e){logEvent('error',{motivo:'ocr_fallo',archivo:(file.name||'').slice(0,80)});pmsg('Este PDF es una imagen y no pude leerlo. Pega el texto del correo en la opción de abajo.');return}}
+    await fromText(raw,{archivo:(file.name||'').slice(0,80),ocr});
+  }catch(e){logEvent('error',{motivo:'pdf_fallo',archivo:(file&&file.name||'').slice(0,80),msg:String(e&&e.message||e).slice(0,120)});pmsg('No pude leer este PDF. Pega el texto del correo en la opción de abajo.')}
 }
-async function fromText(raw){
-  const seg=segments(raw);if(Object.keys(seg).length<4){pmsg('No reconozco este documento como respuesta del formulario HH. Revisa que sea el PDF correcto.');return}
+const TESS_V='5.1.1';let TESS_P=null;
+function loadTess(){if(window.Tesseract)return Promise.resolve();if(TESS_P)return TESS_P;
+  TESS_P=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=`https://cdn.jsdelivr.net/npm/tesseract.js@${TESS_V}/dist/tesseract.min.js`;s.onload=ok;s.onerror=()=>{TESS_P=null;ko(new Error('no cargó OCR'))};document.head.appendChild(s)});return TESS_P}
+async function ocrPDF(pdf){
+  pmsg('El PDF es una imagen. Preparando la lectura…');await loadTess();
+  const w=await Tesseract.createWorker('spa',1,{workerPath:`https://cdn.jsdelivr.net/npm/tesseract.js@${TESS_V}/dist/worker.min.js`,corePath:`https://cdn.jsdelivr.net/npm/tesseract.js-core@${TESS_V}`,langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/spa@1.0.0/4.0.0_best_int'});
+  let raw='';
+  try{for(let i=1;i<=pdf.numPages;i++){pmsg(`El PDF es una imagen. Leyendo página ${i} de ${pdf.numPages}…`);const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const r=await w.recognize(c);raw+=r.data.text+'\n'}}
+  finally{try{await w.terminate()}catch(e){}}
+  return raw}
+async function fromText(raw,src){
+  const seg=segments(raw);if(Object.keys(seg).length<4){logEvent('error',{motivo:'no_reconocido',archivo:(src&&src.archivo)||'texto',ocr:!!(src&&src.ocr),chars:raw.replace(/\s/g,'').length});pmsg('No reconozco este documento como respuesta del formulario HH. Revisa que sea el PDF correcto.');return}
   const h=heur(seg,raw);pmsg('Datos leídos. Afinando con Claude…');
   const o=await smart(seg,h);
   const cur=getForm();if(o.bas===null)o.bas='';setForm({...cur,bono:0,skl:'',...o,ab:[],abs:'',fee:o.sal?Math.round(o.per==='diario'?o.sal*30:toMonthly(o.sal,o.per)):cur.fee,sig:''});
